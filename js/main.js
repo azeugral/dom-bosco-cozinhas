@@ -9,25 +9,28 @@ const nav = $('#nav'), hero = $('.hero');
 const navSolida = () => nav.classList.toggle('solida', scrollY > hero.offsetHeight - 80);
 addEventListener('scroll', navSolida, {passive: true}); navSolida();
 
-/* ---------- hero: portas abrem, visor esfria, troca de peças em ciclo ---------- */
-const portas = $('.portas'), temp = $('#temp'), imgs = $$('.vao>img');
-const sets = [[1,2,3,8],[5,6,12,4],[9,10,7,11]];
-let ciclo = 0;
-const esfria = () => { if (reduz) { temp.textContent = '3'; return; } const t0 = performance.now(); const f = now => { const k = Math.min(1, (now - t0) / 1500); temp.textContent = Math.round(24 - 21 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
-sets.flat().forEach(n => { const i = new Image(); i.src = `img/hero/h${String(n).padStart(2,'0')}.webp`; });
-if (reduz) portas.classList.add('aberta');
-else {
-  setTimeout(() => { esfria(); portas.classList.add('aberta'); }, 450);
-  setInterval(() => {
-    if (document.hidden) return;
-    portas.classList.remove('aberta');
-    setTimeout(() => {
-      ciclo = (ciclo + 1) % sets.length;
-      imgs.forEach((im, k) => im.src = `img/hero/h${String(sets[ciclo][k]).padStart(2,'0')}.webp`);
-      portas.classList.add('aberta');
-    }, 1150);
-  }, 6500);
-}
+/* ---------- hero: vídeos das obras (laterais só no desktop) ---------- */
+const vids = $$('.quadro video');
+if (matchMedia('(min-width: 821px)').matches) vids.forEach(v => { if (v.dataset.src) { v.src = v.dataset.src; v.preload = 'auto'; } });
+const tocar = v => { if (!v.getAttribute('src') || reduz) return; const p = v.play(); if (p) p.catch(() => {}); };
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? vids.forEach(tocar) : vids.forEach(v => v.pause())), {threshold: .15}).observe(hero);
+} else vids.forEach(tocar);
+
+/* ---------- geladeira: abre uma vez ao entrar na tela ---------- */
+const gel = $('#geladeira'), temp = $('#temp');
+const abreGel = () => {
+  if (gel.classList.contains('aberta')) return;
+  gel.classList.add('anima', 'aberta'); setTimeout(() => gel.classList.remove('anima'), 1300);
+  if (reduz) { temp.textContent = '3'; return; }
+  const t0 = performance.now(); const f = now => { const k = Math.min(1, (now - t0) / 1400); temp.textContent = Math.round(24 - 21 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+};
+if ('IntersectionObserver' in window && !reduz) {
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { abreGel(); io.disconnect(); } }, {threshold: .45});
+  io.observe(gel);
+} else abreGel();
+gel.addEventListener('click', e => { const b = e.target.closest('[data-abre]'); if (b) abreProduto(b.dataset.abre); });
+$$('[data-cat-ir]').forEach(b => b.onclick = () => { $(`#filtros [data-f="${b.dataset.catIr}"]`).click(); $('#loja').scrollIntoView({behavior: reduz ? 'auto' : 'smooth'}); });
 
 /* ---------- loja ---------- */
 const grade = $('#grade-loja'), filtros = $('#filtros');

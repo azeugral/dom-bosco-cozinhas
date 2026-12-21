@@ -15,8 +15,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/BarlowCondensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/inox.webp" as="image">
-<link rel="preload" href="img/hero/h01.webp" as="image">
+<link rel="preload" href="video/led.webp" as="image">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -47,21 +46,10 @@
       <a class="btn btn-linha" href="#orcamento">Orçamento sob medida</a>
     </div>
   </div>
-  <div class="aparelho" aria-hidden="true">
-    <div class="corpo">
-      <div class="painel">
-        <span class="plaqueta"><img src="img/logo.svg" alt=""></span>
-        <span class="visor"><b id="temp">24</b><i>°C</i></span>
-        <span class="botao"></span><span class="botao"></span>
-      </div>
-      <div class="portas">
-        <div class="vao"><img src="img/hero/h01.webp" alt=""><div class="porta esq"><i class="puxador"></i></div></div>
-        <div class="vao"><img src="img/hero/h02.webp" alt=""><div class="porta esq"><i class="puxador"></i></div></div>
-        <div class="vao"><img src="img/hero/h03.webp" alt=""><div class="porta dir"><i class="puxador"></i></div></div>
-        <div class="vao"><img src="img/hero/h08.webp" alt=""><div class="porta dir"><i class="puxador"></i></div></div>
-      </div>
-    </div>
-    <div class="pes"><i></i><i></i><i></i><i></i></div>
+  <div class="vitrine">
+    <figure class="quadro lado"><video data-src="video/granito.mp4" poster="video/granito.webp" muted loop playsinline preload="none" aria-label="Linha de distribuição ripada com tampo de granito"></video></figure>
+    <figure class="quadro centro-q"><video src="video/led.mp4" poster="video/led.webp" muted loop playsinline autoplay preload="auto" aria-label="Linha de distribuição com LED âmbar"></video></figure>
+    <figure class="quadro lado"><video data-src="video/geladeira.mp4" poster="video/geladeira.webp" muted loop playsinline preload="none" aria-label="Geladeira 6 portas full inox"></video></figure>
   </div>
 </section>
 
@@ -77,6 +65,28 @@
     <p><strong>Precisa de outra medida?</strong> Toda peça da loja também sai sob medida da nossa fábrica.</p>
     <a class="btn btn-azul" href="#orcamento">Pedir sob medida</a>
   </div>
+</section>
+
+<!-- REFRIGERAÇÃO: geladeira 4 portas que abre ao entrar na tela -->
+<section class="sec" id="refrigeracao">
+  <div class="cab">
+    <h2>Refrigeração que resfria de verdade</h2>
+    <p>Geladeiras, balcões e câmaras fabricados em inox, com forçador de ar e controlador digital.</p>
+  </div>
+  <div class="geladeira" id="geladeira">
+    <div class="g-painel" aria-hidden="true">
+      <span class="plaqueta"><img src="img/logo.svg" alt="" width="110" height="49"></span>
+      <span class="visor"><b id="temp">24</b><i>°C</i></span>
+    </div>
+    <div class="g-portas">
+      <button class="g-vao" type="button" data-abre="geladeira-4p"><img src="img/loja/geladeira-4p-1.webp" alt="" width="864" height="1080"><span class="g-rot"><b>Geladeira 4 portas</b><i>R$ 8.990</i></span><span class="porta esq" aria-hidden="true"><i class="puxador"></i></span></button>
+      <button class="g-vao" type="button" data-abre="geladeira-6p"><img src="img/loja/geladeira-6p-1.webp" alt="" width="864" height="1080"><span class="g-rot"><b>Geladeira 6 portas</b><i>R$ 12.900</i></span><span class="porta dir" aria-hidden="true"><i class="puxador"></i></span></button>
+      <button class="g-vao" type="button" data-abre="balcao-refrigerado-cuba"><img src="img/loja/balcao-refrigerado-cuba-1.webp" alt="" width="864" height="1080"><span class="g-rot"><b>Balcão com cuba</b><i>R$ 7.490</i></span><span class="porta esq" aria-hidden="true"><i class="puxador"></i></span></button>
+      <button class="g-vao" type="button" data-abre="mini-camara-fria"><img src="img/loja/mini-camara-fria-1.webp" alt="" width="864" height="1080"><span class="g-rot"><b>Mini câmara fria</b><i>R$ 11.990</i></span><span class="porta dir" aria-hidden="true"><i class="puxador"></i></span></button>
+    </div>
+    <div class="g-pes" aria-hidden="true"><i></i><i></i></div>
+  </div>
+  <div class="centro"><button class="btn btn-azul" type="button" data-cat-ir="frio">Ver toda a refrigeração</button></div>
 </section>
 
 <!-- SOB MEDIDA -->

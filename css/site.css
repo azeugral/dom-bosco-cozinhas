@@ -67,47 +67,49 @@ button{cursor:pointer;background:none;border:0}
 .hero-txt>:nth-child(3){animation-delay:.22s}
 @keyframes sobe{to{opacity:1;transform:none}}
 
-/* aparelho: balcão 4 portas no desktop, geladeira 2x2 no celular */
-.aparelho{position:relative;z-index:1;flex:1 1 auto;min-height:0;width:min(1080px,100%);margin-top:clamp(18px,3vh,34px);
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.corpo{position:relative;width:100%;flex:1 1 auto;min-height:0;max-height:430px;display:flex;flex-direction:column;
-  padding:0 clamp(8px,1vw,14px) clamp(8px,1vw,14px);
-  background:url(../img/inox.webp) 0 0/512px 512px,#c9ced4;
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(0,0,0,.25),inset 2px 0 0 rgba(255,255,255,.35),inset -2px 0 0 rgba(0,0,0,.18),0 30px 60px -20px rgba(0,0,0,.6)}
-.corpo::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
-  background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.28) 47%,rgba(255,255,255,.05) 53%,transparent 60%) 0 0/300% 100% no-repeat;
-  animation:brilho 7s var(--ease) 1.2s infinite}
-@keyframes brilho{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
-.painel{flex:none;height:clamp(40px,6.2vh,54px);display:flex;align-items:center;justify-content:center;gap:12px;position:relative}
-.plaqueta{position:absolute;left:clamp(8px,1.4vw,18px);top:50%;transform:translateY(-50%);background:#f7f7f4;padding:4px 7px;box-shadow:0 1px 2px rgba(0,0,0,.35)}
-.plaqueta img{height:clamp(16px,2.4vh,22px);width:auto}
-.visor{display:flex;align-items:baseline;gap:2px;height:clamp(26px,4vh,34px);padding:0 12px;background:#0d1512;
-  box-shadow:inset 0 0 0 2px #2a3330,0 1px 0 rgba(255,255,255,.6);font:700 clamp(18px,2.8vh,24px)/1 var(--cond);color:#ff3b30;letter-spacing:.04em;
-  align-items:center;text-shadow:0 0 8px rgba(255,59,48,.6)}
+/* vitrine: três quadros com vídeo das obras (só o central no celular) */
+.vitrine{position:relative;z-index:1;flex:1 1 auto;min-height:0;width:100%;max-width:1240px;margin-top:clamp(22px,3.6vh,40px);
+  display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,1.6vw,24px)}
+.quadro{position:relative;height:100%;max-height:620px;aspect-ratio:4/5;padding:var(--pp);background:rgba(255,255,255,.05);
+  box-shadow:0 0 0 1px rgba(255,255,255,.2),0 30px 60px -30px rgba(0,0,0,.7);opacity:0;transform:translateY(22px);animation:sobe .9s var(--ease) forwards}
+.quadro::after{content:"";position:absolute;inset:var(--pp);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
+.quadro video{display:block;width:100%;height:100%;object-fit:cover;background:#0b1240}
+.quadro.lado{height:86%;animation-delay:.32s}
+.quadro.centro-q{animation-delay:.18s}
+
+/* ---------- geladeira (seção refrigeração) ---------- */
+.geladeira{width:min(520px,88vw);margin:0 auto;display:flex;flex-direction:column}
+.geladeira>.g-painel,.g-portas{background:url(../img/inox.webp) 0 0/512px 512px,#c9ced4}
+.g-painel{position:relative;height:54px;display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 2px 0 0 rgba(255,255,255,.4),inset -2px 0 0 rgba(0,0,0,.15)}
+.plaqueta{position:absolute;left:14px;top:50%;transform:translateY(-50%);background:#f7f7f4;padding:4px 7px;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.plaqueta img{height:22px;width:auto}
+.visor{display:flex;align-items:center;gap:2px;height:32px;padding:0 12px;background:#0d1512;box-shadow:inset 0 0 0 2px #2a3330,0 1px 0 rgba(255,255,255,.6);
+  font:700 23px/1 var(--cond);color:#ff3b30;letter-spacing:.04em;text-shadow:0 0 8px rgba(255,59,48,.55);font-variant-numeric:tabular-nums}
 .visor i{font-style:normal;font-size:.62em;opacity:.85}
-.botao{width:clamp(14px,2vh,18px);height:clamp(14px,2vh,18px);background:#1a1f22;box-shadow:inset 0 0 0 2px #3b4246,0 1px 0 rgba(255,255,255,.5)}
-.portas{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(5px,.6vw,8px)}
-.vao{position:relative;min-height:0;perspective:900px;background:#0b0f14;box-shadow:inset 0 0 0 2px #7d848b,inset 0 0 26px rgba(0,0,0,.9)}
-.vao>img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:cover;filter:brightness(.92) saturate(.95);transition:opacity .45s var(--ease)}
-.vao::after{content:"";position:absolute;inset:4px;pointer-events:none;background:linear-gradient(180deg,rgba(220,236,255,.28),transparent 30%),linear-gradient(0deg,rgba(0,0,0,.35),transparent 30%)}
-.porta{position:absolute;inset:0;z-index:3;transform-style:preserve-3d;transition:transform 1s var(--ease);
-  background:url(../img/inox.webp) 0 0/512px 512px,#cfd4d9;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 0 3px rgba(40,46,54,.25),inset 0 14px 18px -14px rgba(255,255,255,.7),inset 0 -14px 18px -14px rgba(0,0,0,.25)}
+.g-portas{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 10px;
+  box-shadow:inset 2px 0 0 rgba(255,255,255,.4),inset -2px 0 0 rgba(0,0,0,.15),inset 0 -2px 0 rgba(0,0,0,.22),0 34px 60px -28px rgba(17,26,82,.5)}
+.g-vao{position:relative;aspect-ratio:4/5;padding:0;background:#0b0f14;box-shadow:inset 0 0 0 2px #7d848b;perspective:1100px;contain:layout;cursor:pointer;text-align:left;color:#fff}
+.g-vao>img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:cover;transition:filter .3s var(--ease)}
+.g-vao:hover>img{filter:brightness(1.08)}
+.g-rot{position:absolute;left:4px;right:4px;bottom:4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:22px 10px 9px;
+  background:linear-gradient(0deg,rgba(10,14,36,.88),transparent);font:700 15px/1.1 var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.g-rot i{font-style:normal;color:var(--am);white-space:nowrap}
+.porta{position:absolute;inset:0;z-index:3;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:url(../img/inox.webp) 0 0/512px 512px,#cfd4d9;transform:rotateY(0);transition:transform .95s var(--ease);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 0 3px rgba(40,46,54,.22),inset 0 14px 18px -14px rgba(255,255,255,.7),inset 0 -14px 18px -14px rgba(0,0,0,.22)}
 .porta.esq{transform-origin:0 50%}
 .porta.dir{transform-origin:100% 50%}
-.porta::after{content:"";position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;background:linear-gradient(90deg,#9aa1a8,#e3e6e9 40%,#b9bfc5);box-shadow:inset 0 0 0 4px #2b3036}
-.porta::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 45%,rgba(0,0,0,.08));pointer-events:none}
-.puxador{position:absolute;top:22%;bottom:22%;width:clamp(6px,.7vw,9px);background:linear-gradient(90deg,#8d949b,#f1f3f5 45%,#9aa1a8);box-shadow:0 2px 4px rgba(0,0,0,.35)}
-.porta.esq .puxador{right:10%}
-.porta.dir .puxador{left:10%}
-.aberta .porta.esq{transform:rotateY(-100deg)}
-.aberta .porta.dir{transform:rotateY(100deg)}
-.portas .vao:nth-child(2) .porta{transition-delay:.1s}
-.portas .vao:nth-child(3) .porta{transition-delay:.1s}
-.pes{flex:none;width:100%;display:flex;justify-content:space-between;padding:0 4%;height:clamp(10px,1.6vh,16px)}
-.aparelho::after{content:"";position:absolute;left:4%;right:4%;bottom:-10px;height:22px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 75%);z-index:-1}
-.pes i{width:clamp(16px,1.6vw,22px);height:100%;background:linear-gradient(90deg,#6e757c,#dfe3e6 50%,#7c838a)}
-.pes i:nth-child(2),.pes i:nth-child(3){visibility:hidden}
+.puxador{position:absolute;top:24%;bottom:24%;width:8px;background:linear-gradient(90deg,#8d949b,#f1f3f5 45%,#9aa1a8);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.porta.esq .puxador{right:9%}
+.porta.dir .puxador{left:9%}
+/* abre para fora, sem cobrir o vizinho: só passa do ângulo reto e some (backface) */
+.geladeira.aberta .porta.esq{transform:rotateY(-96deg)}
+.geladeira.aberta .porta.dir{transform:rotateY(96deg)}
+.geladeira.aberta .g-vao:nth-child(3) .porta,.geladeira.aberta .g-vao:nth-child(4) .porta{transition-delay:.12s}
+.geladeira.anima .porta{will-change:transform}
+.g-pes{display:flex;justify-content:space-between;padding:0 7%;height:14px}
+.g-pes i{width:22px;height:100%;background:linear-gradient(90deg,#6e757c,#dfe3e6 50%,#7c838a)}
 
 /* ---------- seções ---------- */
 .sec{padding:clamp(72px,10vw,128px) clamp(16px,4vw,48px);scroll-margin-top:60px}
@@ -284,18 +286,9 @@ h2{font:800 clamp(38px,5.4vw,68px)/.98 var(--cond);text-transform:uppercase;lett
   .blocos,.passos{grid-template-columns:1fr 1fr}
   .modal-caixa{grid-template-columns:1fr}
   .hero{padding-top:70px}
-  /* celular: geladeira 4 portas */
-  .aparelho{width:min(78vw,380px)}
-  .corpo{max-height:none}
-  .portas{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-  .portas .vao:nth-child(2) .porta,.portas .vao:nth-child(4) .porta{transform-origin:100% 50%}
-  .portas .vao:nth-child(3) .porta{transform-origin:0 50%}
-  .portas .vao:nth-child(2) .puxador,.portas .vao:nth-child(4) .puxador{right:auto;left:10%}
-  .portas .vao:nth-child(3) .puxador{left:auto;right:10%}
-  .aberta .vao:nth-child(2) .porta,.aberta .vao:nth-child(4) .porta{transform:rotateY(100deg)}
-  .aberta .vao:nth-child(3) .porta{transform:rotateY(-100deg)}
-  .pes{padding:0 6%}
-  .pes i:nth-child(2),.pes i:nth-child(3){display:none}
+  .quadro.lado{display:none}
+  .quadro.centro-q{height:100%;max-height:none;max-width:100%}
+  .vitrine{max-width:none}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -308,17 +301,22 @@ h2{font:800 clamp(38px,5.4vw,68px)/.98 var(--cond);text-transform:uppercase;lett
   .duas{grid-template-columns:1fr}
   .faixa-medida{flex-direction:column;gap:14px}
   .lb-seta{display:none}
+  .g-rot{flex-direction:column;align-items:flex-start;gap:3px;font-size:14px;padding:20px 8px 8px}
+  .g-painel{height:46px}.visor{height:28px;font-size:20px}.plaqueta img{height:18px}
   .contatos{flex-direction:column;align-items:stretch;max-width:340px;margin-left:auto;margin-right:auto}
   .lb-caixa .fechar{right:0}
 }
-@media (max-height:700px) and (min-width:821px){
-  .lema{margin-top:8px}.botoes{margin-top:14px}
-  .hero-logo{width:clamp(220px,24vw,360px)}
+@media (max-height:900px) and (min-width:821px){
+  .hero{padding-top:74px;height:auto;min-height:100svh}
+  .hero-logo{width:clamp(220px,21vw,330px)}
+  .lema{max-width:56ch;margin-top:10px}
+  .botoes{margin-top:16px}
+  .vitrine{flex:none;height:max(400px,calc(100svh - 360px));margin-top:24px}
 }
 @media (prefers-reduced-motion:reduce){
   .hero-txt>*{animation:none;opacity:1;transform:none}
   .porta,.rev{transition:none}
-  .corpo::after{animation:none}
+  .quadro{animation:none;opacity:1;transform:none}
   .rev{opacity:1;transform:none}
 }
 
@@ -344,6 +342,5 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
   .lema{font-size:15px;margin-top:8px}
   .botoes{margin-top:12px;gap:8px}
   .botoes .btn{min-height:44px}
-  .aparelho{margin-top:14px}
+  .vitrine{margin-top:14px}
 }
-@media (min-height:1000px) and (min-width:821px){.corpo{max-height:540px}}

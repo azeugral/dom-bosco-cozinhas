@@ -2,7 +2,7 @@
 
 Prévia com loja online: https://azeugral.github.io/dom-bosco-cozinhas/ (noindex)
 
-- `index.html`: hero (balcão refrigerado 4 portas no desktop / geladeira 4 portas no celular, portas de inox abrem e mostram as peças reais), loja com filtros, modal de produto, sacola, linhas sob medida (portfólio + lightbox "Quero uma assim"), reformas antes × depois, como comprar, orçamento → WhatsApp, sobre, loja física.
+- `index.html`: hero com a logo e três vídeos das obras em molduras (linha com LED, linha ripada com granito, geladeira 6 portas; no celular só o central), loja, seção de refrigeração com a geladeira de 4 portas que abre ao entrar na tela (cada vão abre o produto) com filtros, modal de produto, sacola, linhas sob medida (portfólio + lightbox "Quero uma assim"), reformas antes × depois, como comprar, orçamento → WhatsApp, sobre, loja física.
 - `checkout.html`: dados, CEP (BrasilAPI/ViaCEP) com entrega grátis em até 150 km de Americana (distância calculada), retirada na loja, cupom, Pix com desconto ou cartão parcelado. **Pagamento em modo demonstração**: no site final liga no LRGZ Pagamentos (Mercado Pago da Dom Bosco, módulo loja da Kyara) e o pedido também vai pro WhatsApp.
 - Catálogo em `js/produtos.js`, obras em `js/obras.js`. Imagens geradas por `_ref/tools/prep.py`, logo por `_ref/tools/logo.py`.
 
