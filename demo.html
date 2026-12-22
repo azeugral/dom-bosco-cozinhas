@@ -53,7 +53,7 @@ dl.f dt{color:var(--suave)}dl.f dd{font-weight:600;overflow-wrap:anywhere}
 dl.f .tot{font:700 26px/1.1 var(--cond);color:var(--azul)}
 .lado{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .qr{width:220px;max-width:100%}.qr svg{display:block;width:100%;height:auto}
-.pdf{display:block;width:100%;max-width:440px;border:1px solid var(--linha)}
+.pdf{display:block;width:100%;height:auto;max-width:440px;border:1px solid var(--linha)}
 .et{list-style:none;display:grid;gap:8px}
 .et li{padding:9px 14px;border:1px solid var(--linha);color:var(--suave)}
 .et .s{background:var(--azul);color:#fff;font-weight:600}
@@ -118,7 +118,7 @@ const ACOES = [
   async () => {
     const r = await Loja.post(doPedido('demo/nota'), {chave: S.chave}); S.loja = r.pedido;
     if (r.aviso) throw new Error('A nota foi salva, mas a etiqueta não saiu: ' + r.aviso);
-    S.etq = r.etiqueta_url || ''; S.img = r.etiqueta_img || '';
+    S.etq = r.etiqueta_url || ''; S.img = ''; S.busca = S.etq ? buscarImagem(S) : null;
   },
   async () => { S.loja = (await Loja.post(doPedido('demo/postar'))).pedido; },
   async () => { S.loja = (await Loja.post(doPedido('demo/entregar'))).pedido; }
@@ -127,6 +127,16 @@ async function verLoja(){
   S.loja = (await Loja.get(doPedido('demo'))).pedido;
   const p = (await buscarProdutos()).find(x => x.v === S.prod.v); S.depois = p ? p.estoque : null;
 }
+/* a imagem fica pronta alguns segundos depois da etiqueta: pergunta até 10 vezes, sem travar a tela */
+async function buscarImagem(s){
+  for (let i = 0; i < 10 && s === S && !s.img; i++) {
+    if (i) await espera(1500);
+    s.img = await Loja.get(`/pedidos/${s.ped.codigo}/demo?imagem=1`).then(r => r.etiqueta_img, () => '');
+  }
+  s.semImg = !s.img;
+  const q = $('#etq'); if (q && s === S) q.outerHTML = etiqueta();
+}
+const etiqueta = () => S.img ? `<img class="pdf" id="etq" alt="Etiqueta de teste, pronta para imprimir" width="770" height="1084" src="${esc(S.img)}">` : S.semImg ? '<p id="etq"><b>A etiqueta está pronta.</b> Abra o PDF no botão abaixo.</p>' : '<p id="etq">Carregando a imagem da etiqueta...</p>';
 async function cotar(){
   S.frete = S.op = S.end = null;
   const cep = S.cep.replace(/\D/g, ''); if (cep.length !== 8) throw new Error('Digite um CEP com 8 números.');
@@ -167,7 +177,7 @@ const TELAS = [
   () => S.prod.frete === 'envio' && !S.op.gratis
     ? ['Cola a nota e a etiqueta sai pronta', 'A nota é emitida no sistema que a loja já usa. Esta chave é de teste. Ao salvar, o sistema compra a etiqueta na conta de teste do Melhor Envio.', `<div class="campos"><label class="tudo">Chave da nota fiscal<input id="chave" inputmode="numeric" value="${esc(S.chave)}"></label></div>`, 'Salvar a nota e gerar a etiqueta', 'Gerando a etiqueta...']
     : ['Cola a nota fiscal', 'Este pedido vai com a entrega da loja ou a transportadora parceira, por isso não gera etiqueta do Melhor Envio.', `<div class="campos"><label class="tudo">Chave da nota fiscal<input id="chave" inputmode="numeric" value="${esc(S.chave)}"></label></div>`, 'Salvar a nota', 'Salvando...'],
-  () => [temEtq() ? 'Imprime a etiqueta e posta' : 'Despacha o pedido', 'No dia a dia, a transportadora avisa a postagem e o pedido anda sozinho. Aqui o botão faz esse aviso.', S.img ? `<img class="pdf" alt="Etiqueta de teste, pronta para imprimir" src="${esc(S.img)}">` : andamento(), 'Simular a postagem', 'Registrando...', linkEtq()],
+  () => [temEtq() ? 'Imprime a etiqueta e posta' : 'Despacha o pedido', 'No dia a dia, a transportadora avisa a postagem e o pedido anda sozinho. Aqui o botão faz esse aviso.', S.etq ? etiqueta() : andamento(), 'Simular a postagem', 'Registrando...', linkEtq()],
   () => ['Acompanha até a entrega', 'O cliente vê o mesmo andamento na página dele e recebe um e-mail a cada mudança importante.', andamento(), 'Simular a entrega', 'Registrando...', paginaCliente()],
   () => ['Pedido entregue', 'O fluxo rodou inteiro no sistema de teste.', `<div class="lado"><div>${dl([['Pedido', esc(S.ped.codigo)], ['Total', real(S.ped.total)], ['Criar o pedido', seg(S.res[2].ms)], ['Calcular o frete', seg(S.res[1].ms)], temEtq() ? ['Gerar a etiqueta', seg(S.res[5].ms)] : null, temEtq() ? ['Protocolo', esc(S.loja.envios.find(e => e.modo === 'envio').protocolo)] : null])}</div>${andamento()}</div>`, 'Começar outro pedido', '', paginaCliente() + linkEtq()]
 ];
@@ -204,7 +214,8 @@ $('#auto').addEventListener('click', async () => {
   if (ocupado) return;
   auto = true; if (S.n > 7 || !S.prods) await inicio(); desenha();
   while (auto && S.n < 8) {
-    await espera(S.n === 6 && S.etq ? 4500 : 1800); if (!auto) break;
+    if (S.n === 6 && S.busca) await S.busca;
+    await espera(S.n === 6 && S.etq ? 3500 : 1800); if (!auto) break;
     if (S.n === 1 && !S.op) { const ok = await fazer(cotar); desenha(); if (!ok || !S.op || S.op.cotacao) break; await espera(1800); if (!auto) break; }
     if (!await avancar()) break;
   }
