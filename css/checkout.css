@@ -60,3 +60,10 @@
   .co{padding-top:80px}
   .voltar{font-size:13px}
 }
+
+/* frete nacional (API da loja) */
+.frete-opcoes{grid-template-columns:1fr;margin:4px 0 16px}
+.frete-opcoes b{font-size:17px}
+.opcoes[data-nome="pag"]:has(#pag-boleto:not([hidden])){grid-template-columns:repeat(3,1fr)}
+.co-erro{margin:0 0 12px;padding:12px 14px;border:1.5px solid #b3261e;background:#fff4f3;color:#8c1d18;font-weight:600;line-height:1.4}
+@media (max-width:640px){.opcoes[data-nome="pag"]:has(#pag-boleto:not([hidden])){grid-template-columns:1fr}}

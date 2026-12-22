@@ -31,7 +31,7 @@
         </div>
         <div class="duas">
           <label class="campo">E-mail<input name="email" type="email" autocomplete="email" required><span class="erro" hidden>Informe um e-mail válido.</span></label>
-          <label class="campo">CPF ou CNPJ<input name="doc" inputmode="numeric" placeholder="Para a nota e o pagamento"></label>
+          <label class="campo">CPF ou CNPJ<input name="doc" inputmode="numeric" autocomplete="off" placeholder="Para a nota e o pagamento"><span class="erro" id="doc-erro-txt" hidden>Informe um CPF ou CNPJ válido.</span></label>
         </div>
       </section>
 
@@ -46,6 +46,7 @@
             <label class="campo">CEP<input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><span class="erro" hidden>CEP não encontrado.</span></label>
             <div class="frete" id="frete" aria-live="polite"></div>
           </div>
+          <div class="opcoes frete-opcoes" id="frete-opcoes" data-nome="frete" hidden></div>
           <label class="campo">Endereço<input name="rua" autocomplete="address-line1"></label>
           <div class="tres">
             <label class="campo">Número<input name="num" inputmode="numeric"></label>
@@ -61,12 +62,15 @@
         <div class="opcoes" data-nome="pag">
           <label><input type="radio" name="pag" value="pix" checked><span><b>Pix</b><small id="pix-info">Aprovação na hora, com desconto</small></span></label>
           <label><input type="radio" name="pag" value="cartao"><span><b>Cartão de crédito</b><small id="cartao-info">Em até 10x sem juros</small></span></label>
+          <label id="pag-boleto" hidden><input type="radio" name="pag" value="boleto"><span><b>Boleto</b><small>Vence em 3 dias úteis; o pedido é separado depois da compensação</small></span></label>
         </div>
         <label class="campo" id="parc-campo" hidden>Parcelas<select name="parc" id="parc"></select></label>
         <p class="seguro">Pagamento processado pelo Mercado Pago, direto na conta da Dom Bosco.</p>
       </section>
 
+      <p class="co-erro" id="co-erro" role="alert" hidden></p>
       <button class="btn btn-am btn-larga btn-pagar" type="submit" id="pagar">Pagar</button>
+      <p class="seguro">Compra protegida pelo Código de Defesa do Consumidor: você pode desistir em até 7 dias depois de receber, com devolução do valor pago.</p>
     </form>
 
     <aside class="resumo" id="resumo">
@@ -91,7 +95,7 @@
     <h2>Pedido recebido</h2>
     <p class="num">Pedido <b id="f-num"></b></p>
     <div class="f-pag" id="f-pag"></div>
-    <p>Num site no ar, o Pix ou o cartão é cobrado pelo Mercado Pago e o pedido aparece na hora no painel da Dom Bosco, com aviso no WhatsApp da loja.</p>
+    <p id="feito-txt">Num site no ar, o Pix ou o cartão é cobrado pelo Mercado Pago e o pedido aparece na hora no painel da Dom Bosco, com aviso no WhatsApp da loja.</p>
     <div class="f-botoes">
       <a class="btn btn-azul" id="f-whats" href="#" target="_blank" rel="noopener">Enviar o pedido pelo WhatsApp</a>
       <a class="btn btn-linha-azul" href="index.html">Voltar para a loja</a>

@@ -58,3 +58,26 @@ window.Sacola = {
   qtd(){ return this.get().reduce((s, x) => s + x.q, 0); },
   linhas(){ return this.get().map(x => { const p = PRODUTOS.find(p => p.id === x.id); if (!p) return null; const pr = x.med && p.medidas ? (p.medidas.find(m => m[0] === x.med) || [0, p.preco])[1] : p.preco; return {...x, p, unit: pr, total: pr * x.q}; }).filter(Boolean); }
 };
+
+/* Sistema da loja (LRGZ Pagamentos): frete, cupom, pedido, Pix/cartão/boleto e rastreio.
+   Vazio = modo demonstração (tudo no navegador, pedido pelo WhatsApp). ?api=http://localhost:8787 testa contra o servidor local. */
+window.LOJA_API = 'https://pagar.lrgz.com.br';
+window.LOJA_ID = 'dom-bosco';
+window.Loja = {
+  api(){
+    const q = new URLSearchParams(location.search).get('api');
+    if (q && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(q)) sessionStorage.setItem('loja_api', q);
+    return sessionStorage.getItem('loja_api') || window.LOJA_API || '';
+  },
+  sufixo(){ const a = sessionStorage.getItem('loja_api'); return a ? '&api=' + encodeURIComponent(a) : ''; },
+  url(p){ return `${this.api()}/api/loja/${LOJA_ID}${p}`; },
+  async pedir(p, opcoes){
+    const r = await fetch(this.url(p), opcoes);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.erro || 'Não foi possível falar com a loja agora. Tente de novo.');
+    return j;
+  },
+  get(p){ return this.pedir(p); },
+  post(p, corpo){ return this.pedir(p, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(corpo || {})}); },
+  catalogo(){ return Promise.race([this.get('/catalogo'), new Promise((_, n) => setTimeout(() => n(new Error('tempo esgotado')), 4000))]); }
+};

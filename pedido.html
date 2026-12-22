@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seu pedido | Dom Bosco Cozinhas Industriais</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111a52">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/checkout.css">
+<style>
+.ped{max-width:760px}
+.ped h1{margin-bottom:6px}
+.ped .sub{margin:0 0 26px;color:var(--suave);font-size:16px}
+.caixa{background:#fff;border:1px solid var(--linha);padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.caixa h2{margin:0 0 14px;font:800 22px/1.1 var(--cond);text-transform:uppercase;color:var(--azul)}
+.pix{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+.pix .qr{width:200px;aspect-ratio:1;padding:10px;border:1px solid var(--linha);background:#fff}
+.pix .qr svg{display:block;width:100%;height:100%}
+.copia{display:block;margin:10px 0 12px;padding:10px;border:1px dashed var(--linha);font:13px/1.35 ui-monospace,monospace;word-break:break-all;max-height:84px;overflow:auto;background:var(--bg2)}
+.valor{font:800 32px/1 var(--cond);color:var(--azul)}
+.tempo{font-size:14px;color:var(--suave);margin-top:6px}
+.etapas{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.etapas li{position:relative;padding:0 0 18px 34px;color:var(--suave)}
+.etapas li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border:2px solid var(--linha);background:#fff}
+.etapas li::after{content:"";position:absolute;left:9px;top:22px;bottom:2px;width:2px;background:var(--linha)}
+.etapas li:last-child::after{display:none}
+.etapas li.feita{color:var(--tinta,#111)}
+.etapas li.feita::before{background:var(--azul);border-color:var(--azul);box-shadow:inset 0 0 0 3px #fff}
+.etapas li.agora::before{border-color:var(--azul)}
+.etapas b{display:block;font:700 17px/1.2 var(--cond);text-transform:uppercase;color:inherit}
+.etapas small{font-size:14px}
+.rastreio{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.rastreio code{padding:6px 10px;background:var(--bg2);border:1px solid var(--linha);font-size:15px}
+.ped-itens .r-item img{width:56px;height:56px;object-fit:cover}
+.botoes-ped{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.aviso-ped{padding:12px 14px;background:#fff8e6;border:1.5px solid #e2b54a;color:#6b4a00;font-weight:600;line-height:1.4}
+@media (max-width:620px){.pix{grid-template-columns:1fr;justify-items:center;text-align:center}.botoes-ped .btn{width:100%}}
+</style>
+</head>
+<body class="pg-checkout">
+<header class="nav solida">
+  <a class="marca" href="index.html" aria-label="Voltar para a loja"><img class="m-escuro" src="img/logo.svg" alt="" width="110" height="50"></a>
+  <a class="voltar" href="index.html#loja">Voltar para a loja</a>
+</header>
+
+<main class="co ped">
+  <p class="faixa-demo" id="faixa" hidden>Prévia L R G Z: loja ligada ao sistema de pagamento em modo de teste. Nenhum valor é cobrado.</p>
+  <h1 id="titulo">Seu pedido</h1>
+  <p class="sub" id="sub">Carregando...</p>
+  <div id="ped"></div>
+</main>
+
+<div class="aviso" id="aviso" hidden></div>
+<footer class="rodape">
+  <p>Dom Bosco Cozinhas Industriais · Americana-SP</p>
+  <p class="lrgz">Site por <a href="https://lrgz.com.br">L R G Z</a></p>
+</footer>
+<script src="js/produtos.js"></script>
+<script src="js/qrcode.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const real = c => brl(c / 100);
+const codigo = (new URLSearchParams(location.search).get('pedido') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+let P = null, simulado = false, timer = null, relogio = null;
+
+function aviso(t){ const a = $('#aviso'); a.textContent = t; a.hidden = false; clearTimeout(a._t); a._t = setTimeout(() => a.hidden = true, 3500); }
+const wa = t => `https://wa.me/${(P && P.whats) || WHATS}?text=${encodeURIComponent(t)}`;
+const prazo = d => d ? `${d} ${d > 1 ? 'dias úteis' : 'dia útil'}` : '';
+function restante(iso){ const s = Math.max(0, Math.round((new Date(iso) - Date.now()) / 1000)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h}h ${String(m).padStart(2, '0')}min` : `${m}:${String(x).padStart(2, '0')}`; }
+
+function resumo(p){
+  return `<section class="caixa ped-itens"><h2>Itens</h2>${p.itens.map(i => `<div class="r-item"><img src="${esc(i.foto)}" alt=""><div><h4>${esc(i.nome)}</h4><small>${i.qtd} × ${real(i.valor)}${i.variacao ? ' · ' + esc(i.variacao) : ''}</small></div><b>${real(i.valor * i.qtd)}</b></div>`).join('')}
+    <dl class="contas">
+      <div><dt>Subtotal</dt><dd>${real(p.subtotal)}</dd></div>
+      ${p.desconto ? `<div><dt>Descontos${p.cupom ? ' (' + esc(p.cupom) + ')' : ''}</dt><dd>− ${real(p.desconto)}</dd></div>` : ''}
+      <div><dt>Frete</dt><dd>${p.entrega.tipo === 'retirada' ? 'Retirada na loja' : p.frete && p.frete.gratis ? 'Grátis' : p.frete && p.frete.cotacao ? 'Em cotação' : real(p.frete_valor)}</dd></div>
+      <div class="total"><dt>Total</dt><dd>${p.frete && p.frete.cotacao ? real(p.subtotal - p.desconto) + ' + frete' : real(p.total)}</dd></div>
+    </dl></section>`;
+}
+
+function etapas(p){
+  const ret = p.entrega.tipo === 'retirada';
+  const lista = ret
+    ? [['novo', 'Pagamento aprovado', 'Recebemos o seu pedido.'], ['separando', 'Separando', 'Preparando os itens.'], ['retirado', 'Retirado', 'Pedido retirado na loja.']]
+    : [['novo', 'Pagamento aprovado', 'Recebemos o seu pedido.'], ['nota', 'Nota fiscal emitida', 'Itens separados e faturados.'], ['etiqueta', 'Pronto para envio', 'Embalado e etiquetado.'], ['em_transito', 'A caminho', p.frete && p.frete.transportadora ? 'Com ' + p.frete.transportadora + '.' : 'Com a transportadora.'], ['entregue', 'Entregue', '']];
+  const ordem = ['novo', 'separando', 'nota', 'etiqueta', 'postado', 'em_transito', 'saiu', 'entregue', 'retirado'];
+  const atual = ordem.indexOf(p.etapa === 'postado' ? 'em_transito' : p.etapa === 'saiu' ? 'em_transito' : p.etapa);
+  return `<ol class="etapas">${lista.map(([k, t, s]) => { const i = ordem.indexOf(k); const cls = i < atual || (i === atual) ? 'feita' : ''; return `<li class="${cls}"><b>${t}</b><small>${esc(s)}</small></li>`; }).join('')}</ol>`;
+}
+
+function desenha(p){
+  P = p;
+  clearInterval(relogio);
+  const nome = p.nome ? `, ${esc(p.nome)}` : '';
+  $('#titulo').textContent = `Pedido ${p.codigo}`;
+  const resumoWa = `Oi, Dom Bosco! Fiz o pedido ${p.codigo} pelo site: ${p.itens.map(i => `${i.qtd}x ${i.nome}${i.variacao ? ' (' + i.variacao + ')' : ''}`).join(', ')}.`;
+  let topo = '';
+  if (p.status === 'pendente' && p.pix) {
+    $('#sub').textContent = `Falta só o Pix${p.nome ? ', ' + p.nome : ''}. Assim que ele cair, esta página atualiza sozinha.`;
+    topo = `<section class="caixa"><h2>Pague com Pix</h2><div class="pix"><div class="qr" id="qr"></div><div>
+      <div class="valor">${real(p.total)}</div><div class="tempo">O código vale por <b id="tempo">${restante(p.expira_em)}</b></div>
+      <code class="copia" data-copia>${esc(p.pix.copia)}</code>
+      <button class="btn btn-azul" type="button" id="copiar">Copiar código Pix</button>
+      ${simulado ? '<button class="btn btn-linha-azul" type="button" id="simular" style="margin-left:8px">Simular pagamento (teste)</button>' : ''}
+    </div></div></section>`;
+  } else if (p.status === 'pendente' && p.link) {
+    $('#sub').textContent = `Falta o pagamento${p.nome ? ', ' + p.nome : ''}. ${p.forma === 'boleto' ? 'O boleto é gerado na página do Mercado Pago.' : 'Você paga no ambiente seguro do Mercado Pago e volta para cá.'}`;
+    topo = `<section class="caixa"><h2>${p.forma === 'boleto' ? 'Boleto' : 'Cartão de crédito'}</h2><div class="valor">${real(p.total)}</div>
+      <div class="tempo">O link vale por <b id="tempo">${restante(p.expira_em)}</b></div>
+      <div class="botoes-ped" style="justify-content:flex-start"><a class="btn btn-am" href="${esc(p.link)}">${p.forma === 'boleto' ? 'Gerar o boleto' : 'Pagar no Mercado Pago'}</a>
+      ${simulado ? '<button class="btn btn-linha-azul" type="button" id="simular">Simular pagamento (teste)</button>' : ''}</div></section>`;
+  } else if (p.status === 'aguardando_frete') {
+    $('#sub').textContent = `Pedido recebido${p.nome ? ', ' + p.nome : ''}. Falta só o frete.`;
+    topo = `<section class="caixa"><h2>Cotando o frete</h2><p class="aviso-ped">A Dom Bosco está cotando o frete para ${esc(p.entrega.cidade)}${p.entrega.uf ? '-' + esc(p.entrega.uf) : ''} com a transportadora. Em até 1 dia útil você recebe o valor total e o link de pagamento por e-mail e WhatsApp. Os itens ficam reservados para você.</p></section>`;
+  } else if (p.status === 'pago') {
+    $('#sub').textContent = `Pagamento aprovado${p.nome ? ', ' + p.nome : ''}. Obrigado pela compra!`;
+    const rast = (p.rastreio || []).map(r => `<div class="rastreio">${r.transportadora ? `<span>${esc(r.transportadora)}</span>` : ''}${r.codigo ? `<code>${esc(r.codigo)}</code>` : ''}${r.link ? `<a class="btn btn-linha-azul" href="${esc(r.link)}" target="_blank" rel="noopener">Rastrear a entrega</a>` : ''}</div>`).join('');
+    topo = `<section class="caixa"><h2>Andamento</h2>${etapas(p)}${rast ? `<h2 style="margin-top:8px">Rastreio</h2>${rast}` : p.frete && p.frete.prazo_dias && p.entrega.tipo !== 'retirada' ? `<p class="tempo">Prazo de entrega: ${prazo(p.frete.prazo_dias)} depois da postagem.</p>` : ''}</section>`;
+  } else {
+    const t = {expirado: 'O prazo de pagamento acabou e os itens voltaram para a loja.', cancelado: 'Este pedido foi cancelado.', estornado: 'O pagamento deste pedido foi devolvido.'}[p.status] || '';
+    $('#sub').textContent = t;
+    topo = `<section class="caixa"><p class="aviso-ped">${esc(t)} Se quiser, monte a sacola de novo ou chame a gente no WhatsApp.</p></section>`;
+  }
+  $('#ped').innerHTML = topo + resumo(p) + `<div class="botoes-ped"><a class="btn btn-azul" href="${wa(resumoWa)}" target="_blank" rel="noopener">Falar com a Dom Bosco no WhatsApp</a><a class="btn btn-linha-azul" href="index.html#loja">Voltar para a loja</a></div>`;
+
+  const qr = $('#qr');
+  if (qr && window.qrcode) { const c = qrcode(0, 'M'); c.addData(p.pix.copia); c.make(); qr.innerHTML = c.createSvgTag({cellSize: 6, margin: 0, scalable: true}); }
+  const cp = $('#copiar');
+  if (cp) cp.onclick = () => (navigator.clipboard ? navigator.clipboard.writeText(p.pix.copia) : Promise.reject()).then(() => { aviso('Código Pix copiado. Cole no app do banco.'); cp.textContent = 'Código copiado'; })
+    .catch(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('[data-copia]')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); aviso('Selecione e copie o código.'); });
+  const sim = $('#simular');
+  if (sim) sim.onclick = () => { sim.disabled = true; Loja.post(`/pedidos/${codigo}/simular`).then(desenha).catch(e => { sim.disabled = false; aviso(e.message); }); };
+  const tp = $('#tempo');
+  if (tp) relogio = setInterval(() => { tp.textContent = restante(p.expira_em); if (new Date(p.expira_em) < Date.now()) { clearInterval(relogio); consulta(); } }, 1000);
+}
+
+function consulta(agora){
+  return Loja.get(`/pedidos/${codigo}${agora ? '?agora=1' : ''}`).then(p => { const mudou = !P || P.status !== p.status || P.etapa !== p.etapa || JSON.stringify(P.rastreio) !== JSON.stringify(p.rastreio); if (mudou) desenha(p); P = p; return p; });
+}
+function radar(){
+  clearTimeout(timer);
+  if (!P) return;
+  const ms = P.status === 'pendente' ? 3000 : P.status === 'aguardando_frete' || (P.status === 'pago' && !['entregue', 'retirado'].includes(P.etapa)) ? 60000 : 0;
+  if (ms) timer = setTimeout(() => (document.hidden ? Promise.resolve() : consulta(P.status === 'pendente')).catch(() => {}).then(radar), ms);
+}
+
+if (!codigo || !Loja.api()) { $('#sub').textContent = 'Pedido não encontrado.'; return; }
+Loja.catalogo().then(d => { const s = !!(d.checkout && d.checkout.simulado); $('#faixa').hidden = !s; if (s !== simulado) { simulado = s; if (P) desenha(P); } }).catch(() => {});
+consulta(true).then(radar).catch(e => { $('#sub').textContent = e.message; });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && P && P.status === 'pendente') consulta(true).catch(() => {}); });
+})();
+</script>
+</body>
+</html>
