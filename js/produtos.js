@@ -72,12 +72,14 @@ window.Loja = {
   sufixo(){ const a = sessionStorage.getItem('loja_api'); return a ? '&api=' + encodeURIComponent(a) : ''; },
   url(p){ return `${this.api()}/api/loja/${LOJA_ID}${p}`; },
   async pedir(p, opcoes){
-    const r = await fetch(this.url(p), opcoes);
+    let r;
+    try { r = await fetch(this.url(p), opcoes); }
+    catch (e) { throw new Error('Sem conexão com a loja agora. Confira a internet e tente de novo.'); }
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.erro || 'Não foi possível falar com a loja agora. Tente de novo.');
     return j;
   },
   get(p){ return this.pedir(p); },
   post(p, corpo){ return this.pedir(p, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(corpo || {})}); },
-  catalogo(){ return Promise.race([this.get('/catalogo'), new Promise((_, n) => setTimeout(() => n(new Error('tempo esgotado')), 4000))]); }
+  catalogo(){ return Promise.race([this.get('/catalogo'), new Promise((_, n) => setTimeout(() => n(new Error('tempo esgotado')), 8000))]); }
 };
