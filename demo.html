@@ -15,17 +15,17 @@
 .topo{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:24px 0}
 .topo h1{font:700 clamp(34px,4vw,50px)/1.05 var(--cond);color:var(--azul)}
 .grade{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
-.passos{list-style:none;background:#fff;border:1px solid var(--linha);position:sticky;top:92px}
-.passos h2{font:600 15px/1.2 var(--txt);color:var(--suave);padding:14px 18px 6px}
-.passos li:not(.t){display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 18px;color:var(--suave)}
-.passos i{font:700 16px/26px var(--cond);width:28px;height:28px;border:1px solid var(--linha);text-align:center;font-style:normal}
-.passos small{font-size:14px;font-variant-numeric:tabular-nums}
-.passos .atual{background:var(--azul);color:#fff;font-weight:600}
-.passos .atual i{border-color:#fff}
-.passos .ok{color:var(--tinta)}
-.passos .ok i{background:#1c7a43;border-color:#1c7a43;color:#fff}
-.passos .falhou i{background:var(--verm);border-color:var(--verm);color:#fff}
-.painel{background:#fff;border:1px solid var(--linha);padding:clamp(18px,2.6vw,34px);min-height:480px}
+.fluxo{list-style:none;background:#fff;border:1px solid var(--linha);position:sticky;top:92px}
+.fluxo h2{font:600 15px/1.2 var(--txt);color:var(--suave);padding:14px 18px 6px}
+.fluxo li:not(.t){display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 18px;color:var(--suave)}
+.fluxo i{font:700 16px/26px var(--cond);width:28px;height:28px;border:1px solid var(--linha);text-align:center;font-style:normal}
+.fluxo small{font-size:14px;font-variant-numeric:tabular-nums}
+.fluxo .atual{background:var(--azul);color:#fff;font-weight:600}
+.fluxo .atual i{border-color:#fff}
+.fluxo .ok{color:var(--tinta)}
+.fluxo .ok i{background:#1c7a43;border-color:#1c7a43;color:#fff}
+.fluxo .falhou i{background:var(--verm);border-color:var(--verm);color:#fff}
+.painel{background:#fff;border:1px solid var(--linha);padding:clamp(18px,2.6vw,34px);min-height:480px;scroll-margin-top:76px}
 .quem{font-weight:700;color:#c21316}
 .painel>h2{font:700 clamp(28px,3vw,38px)/1.1 var(--cond);color:var(--azul);margin:2px 0 8px;text-wrap:balance}
 .painel>p{max-width:66ch}
@@ -45,22 +45,22 @@
 .campos .tudo{grid-column:1/-1}
 .campos input,.campos select{height:48px;padding:0 12px;border:1px solid rgba(17,26,82,.35);background:#fff;font-weight:400;font-size:17px;width:100%;min-width:0}
 .linha-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.chip{border:1px solid var(--azul);color:var(--azul);min-height:44px;padding:0 14px;font-weight:600;font-size:15px}
-.btn[disabled],.chip[disabled]{opacity:.5;cursor:default}
+.atalho{border:1px solid var(--azul);color:var(--azul);min-height:44px;padding:0 14px;font-weight:600;font-size:15px}
+.btn[disabled],.atalho[disabled]{opacity:.5;cursor:default}
 .erro-d{margin-top:16px;padding:12px 14px;border:2px solid var(--verm);color:#a31215;font-weight:600}
 dl.f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 20px}
 dl.f dt{color:var(--suave)}dl.f dd{font-weight:600;overflow-wrap:anywhere}
 dl.f .tot{font:700 26px/1.1 var(--cond);color:var(--azul)}
 .lado{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .qr{width:220px;max-width:100%}.qr svg{display:block;width:100%;height:auto}
-.pdf{width:100%;height:620px;border:1px solid var(--linha);background:#f2f4f6}
+.pdf{display:block;width:100%;max-width:440px;border:1px solid var(--linha)}
 .et{list-style:none;display:grid;gap:8px}
 .et li{padding:9px 14px;border:1px solid var(--linha);color:var(--suave)}
 .et .s{background:var(--azul);color:#fff;font-weight:600}
 @media (max-width:900px){.d{padding:92px 16px 60px}.grade{grid-template-columns:minmax(0,1fr)}
- .passos{position:static;display:grid;grid-template-columns:repeat(4,1fr)}.passos .t{display:none}
- .passos li:not(.t){grid-template-columns:1fr;justify-items:center;text-align:center;gap:4px;padding:8px 2px;font-size:14px;line-height:1.2;align-content:start}.passos small{font-size:13px}
- .itens{grid-template-columns:1fr 1fr}.lado{grid-template-columns:minmax(0,1fr)}.linha-b .btn,.topo .btn{width:100%}.pdf{height:440px}}
+ .fluxo{position:static;display:grid;grid-template-columns:repeat(4,1fr)}.fluxo .t{display:none}
+ .fluxo li:not(.t){grid-template-columns:1fr;justify-items:center;text-align:center;gap:4px;padding:8px 2px;font-size:14px;line-height:1.2;align-content:start}.fluxo small{font-size:13px}
+ .itens{grid-template-columns:1fr 1fr}.lado{grid-template-columns:minmax(0,1fr)}.linha-b .btn,.topo .btn{width:100%}}
 @media (max-width:420px){.campos{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -72,7 +72,7 @@ dl.f .tot{font:700 26px/1.1 var(--cond);color:var(--azul)}
 <main class="d">
   <p class="teste">Ambiente de teste: o pedido, o frete e a etiqueta passam pelo sistema de verdade, mas nada é cobrado nem enviado.</p>
   <div class="topo"><h1>Um pedido, do clique à entrega</h1><button class="btn btn-linha-azul" id="auto" type="button">Rodar tudo sozinho</button></div>
-  <div class="grade"><ol class="passos" id="passos"></ol><section class="painel" id="painel" aria-live="polite"></section></div>
+  <div class="grade"><ol class="fluxo" id="passos"></ol><section class="painel" id="painel" aria-live="polite"></section></div>
 </main>
 <script src="js/produtos.js"></script>
 <script src="js/qrcode.js"></script>
@@ -82,9 +82,10 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const real = c => brl(c / 100), dias = d => d ? `${d} ${d > 1 ? 'dias úteis' : 'dia útil'}` : '';
 const seg = ms => (ms / 1000).toFixed(1).replace('.', ',') + ' s', espera = ms => new Promise(r => setTimeout(r, ms));
+const via = f => [f.transportadora, f.nome === 'Transportadora' && f.transportadora ? '' : f.nome].filter(Boolean).join(' ');
 const VITRINE = ['estante-gradeada', 'chapa-buzon', 'carro-cambro', 'geladeira-4p'];
 const PASSOS = [['cliente', 'Produto'], ['cliente', 'Frete'], ['cliente', 'Dados'], ['cliente', 'Pagamento'], ['loja', 'Pedido'], ['loja', 'Etiqueta'], ['loja', 'Postagem'], ['loja', 'Entrega']];
-const NOVO = () => ({n: 0, res: PASSOS.map(() => ({})), prods: null, prod: null, cep: '20040-020', frete: null, op: null, end: null, forma: 'pix', cupom: 'DOMBOSCO10', nome: 'Cliente de Teste', fone: '(19) 99999-0000', doc: '529.982.247-25', ped: null, loja: null, antes: null, depois: null, chave: '', etq: null});
+const NOVO = () => ({n: 0, res: PASSOS.map(() => ({})), prods: null, prod: null, cep: '20040-020', frete: null, op: null, end: null, forma: 'pix', cupom: 'DOMBOSCO10', nome: 'Cliente de Teste', fone: '(19) 99999-0000', doc: '529.982.247-25', ped: null, loja: null, antes: null, depois: null, chave: '', etq: '', img: ''});
 let S = NOVO(), auto = false, ocupado = false, erro = '';
 
 /* chave de NF-e de teste: 44 números com dígito verificador certo */
@@ -117,7 +118,7 @@ const ACOES = [
   async () => {
     const r = await Loja.post(doPedido('demo/nota'), {chave: S.chave}); S.loja = r.pedido;
     if (r.aviso) throw new Error('A nota foi salva, mas a etiqueta não saiu: ' + r.aviso);
-    S.etq = r.etiqueta_url || '';
+    S.etq = r.etiqueta_url || ''; S.img = r.etiqueta_img || '';
   },
   async () => { S.loja = (await Loja.post(doPedido('demo/postar'))).pedido; },
   async () => { S.loja = (await Loja.post(doPedido('demo/entregar'))).pedido; }
@@ -157,16 +158,16 @@ const linkEtq = () => S.etq ? `<a class="btn btn-linha-azul" target="_blank" rel
 const TELAS = [
   () => ['Escolhe o produto', 'Produtos, preços e estoque vêm do painel da loja. Parte dos preços é exemplo.', S.prods ? `<div class="itens">${S.prods.map((p, i) => `<button type="button" class="item ${S.prod === p ? 'sel' : ''}" aria-pressed="${S.prod === p}" data-prod="${i}"><img src="${esc(p.foto)}" alt=""><b>${esc(p.nome)}</b><span>${real(p.preco)}</span><small>${p.estoque} em estoque</small><small>${p.frete === 'envio' ? 'Vai por transportadora, com etiqueta' : 'Item grande, frete pela tabela da loja'}</small></button>`).join('')}</div>` : '<p>Buscando os produtos...</p>', 'Levar este produto'],
   () => ['Digita o CEP e vê o frete', 'Até 150 km de Americana a entrega é grátis. Fora disso, o valor é calculado na hora.', `<div class="campos"><label>CEP<input id="cep" inputmode="numeric" maxlength="9" value="${esc(S.cep)}"></label></div>
-    <div class="linha-b" style="margin-top:12px">${[['13010-001', 'Campinas'], ['20040-020', 'Rio de Janeiro'], ['40020-000', 'Salvador']].map(([c, n]) => `<button class="chip" type="button" data-cep="${c}">${n}</button>`).join('')}<button class="chip" type="button" id="calc">Calcular</button></div>
-    ${S.frete ? `<div class="bloco"><p><b>Entrega em ${esc(S.frete.destino.cidade)}-${esc(S.frete.destino.uf)}</b></p><div class="ops" style="margin-top:10px">${S.frete.opcoes.map((o, i) => `<button type="button" class="op ${S.op === o ? 'sel' : ''}" aria-pressed="${S.op === o}" data-op="${i}"><span>${esc([o.transportadora, o.nome].filter(Boolean).join(' '))}<br><small>${dias(o.prazo_dias)}</small></span><b>${o.cotacao ? 'Sob cotação' : o.valor_centavos ? real(o.valor_centavos) : 'Grátis'}</b></button>`).join('')}</div></div>` : ''}`, 'Usar este frete'],
+    <div class="linha-b" style="margin-top:12px">${[['13010-001', 'Campinas'], ['20040-020', 'Rio de Janeiro'], ['40020-000', 'Salvador']].map(([c, n]) => `<button class="atalho" type="button" data-cep="${c}">${n}</button>`).join('')}<button class="atalho" type="button" id="calc">Calcular</button></div>
+    ${S.frete ? `<div class="bloco"><p><b>Entrega em ${esc(S.frete.destino.cidade)}-${esc(S.frete.destino.uf)}</b></p><div class="ops" style="margin-top:10px">${S.frete.opcoes.map((o, i) => `<button type="button" class="op ${S.op === o ? 'sel' : ''}" aria-pressed="${S.op === o}" data-op="${i}"><span>${esc(via(o))}<br><small>${dias(o.prazo_dias)}</small></span><b>${o.cotacao ? 'Sob cotação' : o.valor_centavos ? real(o.valor_centavos) : 'Grátis'}</b></button>`).join('')}</div></div>` : ''}`, 'Usar este frete'],
   () => ['Preenche os dados e fecha o pedido', 'Os dados já vêm preenchidos para o teste. Pode trocar o nome.', `<div class="campos"><label>Nome completo<input id="nome" value="${esc(S.nome)}"></label><label>WhatsApp<input id="fone" inputmode="tel" value="${esc(S.fone)}"></label><label>CPF de teste<input id="doc" inputmode="numeric" value="${esc(S.doc)}"></label><label>Cupom<input id="cupom" value="${esc(S.cupom)}"></label>
     <label class="tudo">Pagamento<select id="forma">${[['pix', 'Pix, com desconto'], ['cartao', 'Cartão de crédito'], ['boleto', 'Boleto']].map(([v, t]) => `<option value="${v}" ${S.forma === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>`, 'Fechar o pedido', 'Criando o pedido...'],
   () => [`Paga o pedido ${esc(S.ped.codigo)}`, 'O código é de demonstração e nenhum banco aceita. O botão faz o papel do pagamento.', `<div class="lado"><div>${dl([['Produto', real(S.ped.subtotal)], S.ped.desconto ? ['Descontos', '− ' + real(S.ped.desconto)] : null, ['Frete', S.ped.frete_valor ? real(S.ped.frete_valor) : 'Grátis'], ['Total', real(S.ped.total), 'tot']])}</div>${S.ped.pix ? '<div class="qr" id="qr"></div>' : `<p>${S.forma === 'boleto' ? 'O boleto' : 'O cartão'} é pago na página do Mercado Pago. Aqui, use o botão abaixo.</p>`}</div>`, 'Simular o pagamento', 'Confirmando...'],
-  () => ['Recebe o pedido já pago', 'É isto que aparece no painel, junto com um aviso por e-mail.', `<div class="lado"><div>${dl([['Pedido', esc(S.loja.codigo)], ['Situação', 'Pago'], ['Cliente', esc(S.loja.nome)], ['WhatsApp', esc(S.loja.whatsapp)], ['Entrega', esc(`${S.loja.entrega.rua}, ${S.loja.entrega.numero}, ${S.loja.entrega.bairro}, ${S.loja.entrega.cidade}-${S.loja.entrega.uf}`)], ['Frete', esc([S.loja.frete.transportadora, S.loja.frete.nome].filter(Boolean).join(' ')) || 'Entrega própria']])}</div><div>${dl([['Item', esc(S.loja.itens[0].nome)], ['Total', real(S.loja.total), 'tot'], ['Estoque antes', S.antes], ['Estoque agora', S.depois]])}</div></div>`, 'Preparar o envio'],
+  () => ['Recebe o pedido já pago', 'É isto que aparece no painel, junto com um aviso por e-mail.', `<div class="lado"><div>${dl([['Pedido', esc(S.loja.codigo)], ['Situação', 'Pago'], ['Cliente', esc(S.loja.nome)], ['WhatsApp', esc(S.loja.whatsapp)], ['Entrega', esc(`${S.loja.entrega.rua}, ${S.loja.entrega.numero}, ${S.loja.entrega.bairro}, ${S.loja.entrega.cidade}-${S.loja.entrega.uf}`)], ['Frete', esc(via(S.loja.frete)) || 'Entrega própria']])}</div><div>${dl([['Item', esc(S.loja.itens[0].nome)], ['Total', real(S.loja.total), 'tot'], ['Estoque antes', S.antes], ['Estoque agora', S.depois]])}</div></div>`, 'Preparar o envio'],
   () => S.prod.frete === 'envio' && !S.op.gratis
     ? ['Cola a nota e a etiqueta sai pronta', 'A nota é emitida no sistema que a loja já usa. Esta chave é de teste. Ao salvar, o sistema compra a etiqueta na conta de teste do Melhor Envio.', `<div class="campos"><label class="tudo">Chave da nota fiscal<input id="chave" inputmode="numeric" value="${esc(S.chave)}"></label></div>`, 'Salvar a nota e gerar a etiqueta', 'Gerando a etiqueta...']
     : ['Cola a nota fiscal', 'Este pedido vai com a entrega da loja ou a transportadora parceira, por isso não gera etiqueta do Melhor Envio.', `<div class="campos"><label class="tudo">Chave da nota fiscal<input id="chave" inputmode="numeric" value="${esc(S.chave)}"></label></div>`, 'Salvar a nota', 'Salvando...'],
-  () => [temEtq() ? 'Imprime a etiqueta e posta' : 'Despacha o pedido', 'No dia a dia, a transportadora avisa a postagem e o pedido anda sozinho. Aqui o botão faz esse aviso.', S.etq ? `<iframe class="pdf" title="Etiqueta de teste" src="${esc(S.etq)}"></iframe>` : andamento(), 'Simular a postagem', 'Registrando...', linkEtq()],
+  () => [temEtq() ? 'Imprime a etiqueta e posta' : 'Despacha o pedido', 'No dia a dia, a transportadora avisa a postagem e o pedido anda sozinho. Aqui o botão faz esse aviso.', S.img ? `<img class="pdf" alt="Etiqueta de teste, pronta para imprimir" src="${esc(S.img)}">` : andamento(), 'Simular a postagem', 'Registrando...', linkEtq()],
   () => ['Acompanha até a entrega', 'O cliente vê o mesmo andamento na página dele e recebe um e-mail a cada mudança importante.', andamento(), 'Simular a entrega', 'Registrando...', paginaCliente()],
   () => ['Pedido entregue', 'O fluxo rodou inteiro no sistema de teste.', `<div class="lado"><div>${dl([['Pedido', esc(S.ped.codigo)], ['Total', real(S.ped.total)], ['Criar o pedido', seg(S.res[2].ms)], ['Calcular o frete', seg(S.res[1].ms)], temEtq() ? ['Gerar a etiqueta', seg(S.res[5].ms)] : null, temEtq() ? ['Protocolo', esc(S.loja.envios.find(e => e.modo === 'envio').protocolo)] : null])}</div>${andamento()}</div>`, 'Começar outro pedido', '', paginaCliente() + linkEtq()]
 ];
