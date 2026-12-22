@@ -49,7 +49,7 @@
 <main class="co ped">
   <p class="faixa-demo" id="faixa" hidden>Prévia L R G Z: loja ligada ao sistema de pagamento em modo de teste. Nenhum valor é cobrado.</p>
   <h1 id="titulo">Seu pedido</h1>
-  <p class="sub" id="sub">Carregando...</p>
+  <p class="sub" id="sub" style="text-align:center">Carregando...</p>
   <div id="ped"></div>
 </main>
 
@@ -105,8 +105,8 @@ function desenha(p){
     topo = `<section class="caixa"><h2>Pague com Pix</h2><div class="pix"><div class="qr" id="qr"></div><div>
       <div class="valor">${real(p.total)}</div><div class="tempo">O código vale por <b id="tempo">${restante(p.expira_em)}</b></div>
       <code class="copia" data-copia>${esc(p.pix.copia)}</code>
-      <button class="btn btn-azul" type="button" id="copiar">Copiar código Pix</button>
-      ${simulado ? '<button class="btn btn-linha-azul" type="button" id="simular" style="margin-left:8px">Simular pagamento (teste)</button>' : ''}
+      <div class="botoes-ped" style="justify-content:flex-start"><button class="btn btn-azul" type="button" id="copiar">Copiar código Pix</button>
+      ${simulado ? '<button class="btn btn-linha-azul" type="button" id="simular">Simular pagamento (teste)</button>' : ''}</div>
     </div></div></section>`;
   } else if (p.status === 'pendente' && p.link) {
     $('#sub').textContent = `Falta o pagamento${p.nome ? ', ' + p.nome : ''}. ${p.forma === 'boleto' ? 'O boleto é gerado na página do Mercado Pago.' : 'Você paga no ambiente seguro do Mercado Pago e volta para cá.'}`;
