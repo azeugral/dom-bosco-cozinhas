@@ -67,3 +67,5 @@
 .opcoes[data-nome="pag"]:has(#pag-boleto:not([hidden])){grid-template-columns:repeat(3,1fr)}
 .co-erro{margin:0 0 12px;padding:12px 14px;border:1.5px solid #b3261e;background:#fff4f3;color:#8c1d18;font-weight:600;line-height:1.4}
 @media (max-width:640px){.opcoes[data-nome="pag"]:has(#pag-boleto:not([hidden])){grid-template-columns:1fr}}
+
+#endereco{display:flex;flex-direction:column;gap:16px}#endereco .frete-opcoes{margin:0}
