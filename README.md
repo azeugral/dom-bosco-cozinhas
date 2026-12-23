@@ -15,7 +15,7 @@ Tudo em `css/marca.css` (cores e fontes) e nos arquivos `img/logo.svg`, `img/log
 - Vídeos: `video/*.mp4`, cortados do Instagram deles, estabilizados e com emenda invisível.
 
 ## CONFIRMAR
-- Marcas da faixa: Prática, Cambro, Rodriaço, Buzon (semi-novos anunciados por eles), Elgin e Full Gauge (componentes vistos nas geladeiras). Buzon e Full Gauge estão em texto: falta o logo.
+- Marcas da faixa: em branco, 6 espaços. São parceiros da Dom Bosco e eles vão fornecer os logos.
 - Raio de entrega grátis (150 km, do Instagram deles).
 - Preços: só 4 são reais (mini câmara fria, pass-through de vidro, carro Cambro e chapa Buzon). O resto é exemplo.
 - Estoque real, parcelas (10x), desconto no Pix (5%), "40 anos", horário da loja.

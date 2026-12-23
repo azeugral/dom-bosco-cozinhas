@@ -55,12 +55,10 @@ button{background:none;border:0}
 /* ---------- marcas ---------- */
 .marcas{background:var(--cartao);box-shadow:0 1px 0 var(--linha);padding:clamp(26px,3vw,38px) clamp(16px,4vw,48px)}
 .marcas h2{font-size:clamp(20px,1.8vw,24px);text-align:center;margin-bottom:clamp(18px,2vw,26px)}
-.marcas ul{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);align-items:center;max-width:1240px;margin:0 auto}
-.marcas li{height:44px;display:flex;align-items:center;justify-content:center;padding:0 clamp(8px,1.6vw,24px);color:var(--azul)}
-.marcas li+li{border-left:1px solid var(--linha)}
-.marcas svg{width:100%;max-width:138px;max-height:44px;height:auto}
-.marcas li:nth-child(4) svg{max-width:88px}
-.marcas b{font:800 clamp(23px,2.1vw,30px)/1 var(--cond);text-transform:uppercase;white-space:nowrap}
+.marcas ul{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.2vw,16px);max-width:1240px;margin:0 auto}
+.marcas li{height:76px;display:flex;align-items:center;justify-content:center;padding:12px 16px;border:1px solid var(--linha)}
+.marcas li:empty{background:var(--papel)}
+.marcas img{max-width:100%;max-height:100%;width:auto}
 
 /* ---------- vídeos ---------- */
 .filmes{position:relative;background:radial-gradient(60% 50% at 50% 0,var(--brilho),transparent 70%),var(--escuro);color:#fff;padding:clamp(64px,8vw,112px) 0;scroll-margin-top:60px;overflow:hidden}
@@ -276,13 +274,11 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
 }
 
 @media (max-width:820px){
-  .marcas ul{grid-template-columns:repeat(3,1fr);row-gap:22px}
-  .marcas li:nth-child(4){border-left:0}
-  .marcas svg{max-width:104px}.marcas li:nth-child(4) svg{max-width:74px}
+  .marcas ul{grid-template-columns:repeat(3,1fr)}
+  .marcas li{height:64px;padding:10px}
   .trilho{display:flex;width:auto;margin:0;gap:12px;padding:1px max(20px,calc(50vw - 160px));overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
   .trilho::-webkit-scrollbar{display:none}
   .filme{flex:0 0 min(320px,100vw - 72px);scroll-snap-align:center}
 }
-@media (max-width:380px){.marcas li{padding:0 8px}.marcas b{font-size:20px}}
 @media (max-height:500px) and (min-width:821px) and (max-width:1000px){.h-videos{height:340px}}
 .s-cab h2{color:#fff}
