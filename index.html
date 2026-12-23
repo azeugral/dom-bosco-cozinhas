@@ -3,308 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dom Bosco Cozinhas Industriais | Loja de equipamentos em inox, Americana-SP</title>
-<meta name="description" content="Geladeiras, balcões refrigerados, pass-through, mesas e pias em inox. Fabricação própria, pronta entrega e sob medida. Compre online com entrega grátis em até 150 km de Americana-SP.">
+<title>Dom Bosco Cozinhas Industriais | Loja de equipamentos em inox</title>
+<meta name="description" content="Geladeiras, balcões, pias, mesas e semi-novos para cozinha industrial. Compre com Pix ou cartão e receba grátis na região de Americana-SP.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#111a52">
+<meta name="theme-color" content="#0d1440">
 <meta property="og:title" content="Dom Bosco Cozinhas Industriais">
-<meta property="og:description" content="Projetamos, fabricamos e entregamos. Loja online de equipamentos para cozinhas industriais.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:description" content="Loja online de equipamentos em inox para cozinha industrial.">
+<meta property="og:image" content="https://azeugral.github.io/dom-bosco-cozinhas/img/og.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/BarlowCondensed-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="video/led.webp" as="image">
+<link rel="preload" href="img/hero-fundo.webp" as="image">
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/marca.css?v=1">
+<link rel="stylesheet" href="css/loja.css?v=2">
 </head>
 <body>
-
-<header class="nav" id="nav">
-  <a class="marca" href="#topo" aria-label="Dom Bosco, início"><img class="m-escuro" src="img/logo.svg" alt="" width="110" height="50"></a>
-  <nav class="links" aria-label="Seções">
-    <a href="#loja">Loja</a>
-    <a href="#sob-medida">Sob medida</a>
-    <a href="#reformas">Reformas</a>
-    <a href="#contato">Contato</a>
-  </nav>
-  <button class="btn-sacola" type="button" data-abre-sacola aria-label="Abrir sacola">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-    <span>Sacola</span><b class="cont" hidden>0</b>
-  </button>
+<header class="nav" data-nav>
+  <div class="in">
+    <nav aria-label="Principal"><a href="#loja" data-cat="todas">Loja</a><a href="#sob-medida">Sob medida</a><a href="#entrega">Entrega</a></nav>
+    <button class="b-menu" type="button" aria-expanded="false" data-menu>Menu</button>
+    <a class="marca" href="#inicio" aria-label="Dom Bosco, início"><img src="img/logo-claro.svg" alt="" width="96" height="44"></a>
+    <div class="r"><a href="#contato">Contato</a><button class="b-sacola" type="button" data-abre-sacola>Sacola <b data-qtd>0</b></button></div>
+  </div>
+  <div class="menu" hidden data-menu-p><a href="#loja" data-cat="todas">Loja</a><a href="#sob-medida">Sob medida</a><a href="#entrega">Entrega</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a><a href="#" hidden data-ultimo>Meu último pedido</a></div>
 </header>
 
 <main>
-<!-- HERO: balcão refrigerado (desktop) / geladeira 4 portas (celular) que abre as portas -->
-<section class="hero" id="topo">
-  <div class="hero-txt">
-    <h1><img class="hero-logo" src="img/logo-claro.svg" alt="Dom Bosco Cozinhas Industriais" width="1100" height="500"></h1>
-    <p class="lema">Projetamos, fabricamos e entregamos equipamentos em inox para restaurantes e cozinhas industriais. Há 40 anos em Americana-SP.</p>
-    <div class="botoes">
-      <a class="btn btn-am" href="#loja">Comprar na loja</a>
-      <a class="btn btn-linha" href="#orcamento">Orçamento sob medida</a>
+<section class="hero" id="inicio">
+  <div class="in">
+    <div class="h-tit">
+      <img class="h-logo" src="img/logo-claro.svg" alt="Dom Bosco Cozinhas Industriais" width="290" height="134">
+      <h1>Inox de verdade para a sua cozinha</h1>
+      <p class="h-sub">Geladeiras, balcões, pias e semi-novos revisados. Escolha aqui, pague com Pix ou cartão e receba da Dom Bosco.</p>
+    </div>
+    <div class="bandeja" aria-label="Produtos em destaque" data-bandeja></div>
+    <div class="ficha" data-ficha><div>
+      <p class="f-cat" data-f-cat>&nbsp;</p><h2 data-f-nome>&nbsp;</h2>
+      <p class="preco" data-f-preco>&nbsp;</p><small data-f-parc>&nbsp;</small><p class="f-est" data-f-est>&nbsp;</p></div>
+      <div class="h-ctas"><button class="btn forte" type="button" data-f-ver>Ver produto</button><a class="btn vaz" href="#loja" data-cat="todas">Ver a loja</a></div>
     </div>
   </div>
-  <div class="vitrine">
-    <figure class="quadro lado"><video data-src="video/granito.mp4" poster="video/granito.webp" muted loop playsinline preload="none" aria-label="Linha de distribuição ripada com tampo de granito"></video></figure>
-    <figure class="quadro centro-q"><video src="video/led.mp4" poster="video/led.webp" muted loop playsinline autoplay preload="auto" aria-label="Linha de distribuição com LED âmbar"></video></figure>
-    <figure class="quadro lado"><video data-src="video/geladeira.mp4" poster="video/geladeira.webp" muted loop playsinline preload="none" aria-label="Geladeira 6 portas full inox"></video></figure>
+</section>
+
+<div class="letreiro" aria-hidden="true"><div data-letreiro><span>Fabricação própria</span><span>Pronta entrega</span><span>Projetos sob medida</span><span>Semi-novos revisados</span><span data-raio-letreiro>Entrega grátis na região</span><span>40 anos em Americana-SP</span></div></div>
+
+<section class="in cats" aria-label="Categorias" data-cats-tiles></section>
+
+<section class="sec" id="loja"><div class="in">
+  <div class="cab rev"><h2>Loja Dom Bosco</h2><p>Preço e estoque atualizados pela própria loja. Coloque na sacola e pague com Pix ou cartão.</p></div>
+  <div class="barra"><div class="filtros" role="tablist" aria-label="Categoria" data-filtros></div>
+    <label class="ord">Ordenar<select data-ord><option value="dest">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></label></div>
+  <div class="vitrine" data-vitrine></div>
+  <p class="falhou" data-carregando>Carregando os produtos…</p>
+  <div class="mais" hidden data-mais-w><button class="btn" type="button" data-mais></button></div>
+</div></section>
+
+<section class="medida" id="sob-medida">
+  <div class="topo">
+    <video src="video/led.mp4" poster="video/led.webp" muted loop playsinline autoplay preload="auto" aria-label="Linha de distribuição com LED feita pela Dom Bosco"></video>
+    <div class="txt"><h2>O seu espaço, a nossa fábrica</h2><p>Linhas de distribuição, balcões de atendimento e refrigeração feitos na medida da sua cozinha, com o acabamento que você escolher.</p>
+      <a class="btn forte" target="_blank" rel="noopener" data-wa="Oi! Vim pelo site e quero um projeto sob medida para a minha cozinha.">Pedir orçamento</a></div>
+  </div>
+  <div class="obras">
+    <figure><img src="img/obras/o02.webp" alt="" width="720" height="900"><figcaption>Granito e madeira</figcaption></figure>
+    <figure><img src="img/obras/o05.webp" alt="" width="720" height="900"><figcaption>Atendimento em mármore</figcaption></figure>
+    <figure><img src="img/obras/o07.webp" alt="" width="720" height="900"><figcaption>Geladeira 6 portas</figcaption></figure>
+    <figure><img src="img/obras/o17.webp" alt="" width="720" height="900"><figcaption>Linha ripada cinza</figcaption></figure>
+    <figure><img src="img/obras/o06.webp" alt="" width="720" height="900"><figcaption>Freijó e preto</figcaption></figure>
   </div>
 </section>
 
-<!-- LOJA -->
-<section class="sec" id="loja">
-  <div class="cab">
-    <h2>Loja Dom Bosco</h2>
-    <p>Pronta entrega, direto da fábrica. Pague no Pix ou no cartão e receba grátis em até 150 km de Americana.</p>
+<section class="sec" id="entrega"><div class="in">
+  <div class="cab rev"><h2>Entrega</h2><p>Coloque o seu CEP e veja na hora como o equipamento chega até você.</p></div>
+  <div class="entrega rev">
+    <div><h3>Consulte o seu CEP</h3><p data-raio-txt>Na nossa região a entrega é grátis.</p>
+      <form class="cep" data-f-cep novalidate><input name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-label="CEP"><button class="btn" type="submit">Consultar</button></form>
+      <div class="r-cep" hidden aria-live="polite" data-r-cep></div></div>
+    <div><h3>Mais longe?</h3><p>Fora desse raio, você combina o frete direto com a gente pelo WhatsApp, antes ou depois da compra. Também dá para retirar na loja, em Americana.</p>
+      <p style="margin-top:22px"><a class="btn zap" target="_blank" rel="noopener" data-wa="Oi! Vim pelo site e quero combinar o frete de um equipamento.">Combinar no WhatsApp</a></p></div>
   </div>
-  <div class="filtros" id="filtros" role="tablist" aria-label="Categorias"></div>
-  <div class="grade-loja" id="grade-loja"></div>
-  <div class="faixa-medida">
-    <p><strong>Precisa de outra medida?</strong> Toda peça da loja também sai sob medida da nossa fábrica.</p>
-    <a class="btn btn-azul" href="#orcamento">Pedir sob medida</a>
-  </div>
-</section>
+</div></section>
 
-<!-- REFRIGERAÇÃO: geladeira 4 portas que abre ao entrar na tela -->
-<section class="sec" id="refrigeracao">
-  <div class="cab">
-    <h2>Refrigeração que resfria de verdade</h2>
-    <p>Geladeiras, balcões e câmaras fabricados em inox, com forçador de ar e controlador digital.</p>
-  </div>
-  <div class="geladeira" id="geladeira">
-    <div class="g-painel" aria-hidden="true">
-      <span class="plaqueta"><img src="img/logo.svg" alt="" width="110" height="50"></span>
-      <span class="visor"><b id="temp">24</b><i>°C</i></span>
-    </div>
-    <div class="g-portas">
-      <button class="g-vao" type="button" data-abre="geladeira-4p"><img src="img/loja/geladeira-4p-1.webp" alt="" width="864" height="1080"><span class="g-rot"><b>Geladeira 4 portas</b><i>R$ 8.990</i></span><span class="porta esq" aria-hidden="true"><i class="puxador"></i></span></button>
-      <button class="g-vao" type="button" data-abre="geladeira-6p"><img src="img/loja/geladeira-6p-1.webp" alt="" width="864" height="1080"><span class="g-rot"><b>Geladeira 6 portas</b><i>R$ 12.900</i></span><span class="porta dir" aria-hidden="true"><i class="puxador"></i></span></button>
-      <button class="g-vao" type="button" data-abre="balcao-refrigerado-cuba"><img src="img/loja/balcao-refrigerado-cuba-1.webp" alt="" width="864" height="1080"><span class="g-rot"><b>Balcão com cuba</b><i>R$ 7.490</i></span><span class="porta esq" aria-hidden="true"><i class="puxador"></i></span></button>
-      <button class="g-vao" type="button" data-abre="mini-camara-fria"><img src="img/loja/mini-camara-fria-1.webp" alt="" width="864" height="1080"><span class="g-rot"><b>Mini câmara fria</b><i>R$ 11.990</i></span><span class="porta dir" aria-hidden="true"><i class="puxador"></i></span></button>
-    </div>
-    <div class="g-pes" aria-hidden="true"><i></i><i></i></div>
-  </div>
-  <div class="centro"><button class="btn btn-azul" type="button" data-cat-ir="frio">Ver toda a refrigeração</button></div>
-</section>
+<section class="sec faixa"><div class="in"><div class="cab"><h2>Como comprar</h2></div>
+  <ol class="passos"><li><h3>Escolha</h3><p>Coloque os equipamentos na sacola. O estoque aparece na hora.</p></li><li><h3>Pague</h3><p>Pix na própria página ou cartão, pelo Mercado Pago.</p></li><li><h3>Receba</h3><p>A Dom Bosco chama você no WhatsApp para marcar a entrega.</p></li></ol>
+</div></section>
 
-<!-- SOB MEDIDA -->
-<section class="sec" id="sob-medida">
-  <div class="cab">
-    <h2>O seu projeto sai do papel</h2>
-    <p>Linhas de distribuição, balcões de atendimento e refrigeração montados no seu espaço, com o acabamento que você escolher.</p>
+<section class="sec" id="duvidas"><div class="in"><div class="cab rev"><h2>Dúvidas</h2></div>
+  <div class="faq rev">
+    <details><summary>Quais são as formas de pagamento?</summary><p>Pix, com o código na própria página, ou cartão de crédito pelo Mercado Pago.</p></details>
+    <details><summary>Quanto custa a entrega?</summary><p data-raio-faq>É grátis na nossa região. Mais longe, o valor é combinado com você pelo WhatsApp.</p></details>
+    <details><summary>O frete já está no valor do site?</summary><p>Na área de entrega grátis, sim: você não paga nada a mais. Fora dela, o site cobra só o equipamento e o frete é combinado à parte.</p></details>
+    <details><summary>Posso retirar na loja?</summary><p>Pode. Escolha "Retirar na loja" ao finalizar a compra e a gente avisa quando estiver pronto.</p></details>
+    <details><summary>Preciso de outra medida. Vocês fazem?</summary><p>Sim, a fabricação é própria. Mande as medidas pelo WhatsApp e a gente faz o orçamento.</p></details>
+    <details><summary>Vocês reformam equipamentos?</summary><p>Sim. Mande uma foto do equipamento pelo WhatsApp e a gente avalia.</p></details>
   </div>
-  <div class="filtros" id="filtros-obras">
-    <button class="chip ativo" data-f="todos" type="button">Todas</button>
-    <button class="chip" data-f="dist" type="button">Distribuição</button>
-    <button class="chip" data-f="atend" type="button">Atendimento</button>
-    <button class="chip" data-f="frio" type="button">Refrigeração</button>
-    <button class="chip" data-f="inox" type="button">Inox</button>
-  </div>
-  <div class="grade-obras" id="grade-obras"></div>
-  <div class="centro"><button class="btn btn-linha-azul" id="ver-mais" type="button">Ver mais projetos</button></div>
-  <p class="clientes">Já equipamos o refeitório do Santos FC, a Faculdade São Leopoldo Mandic em Limeira e restaurantes corporativos de São Paulo a Minas Gerais.</p>
-</section>
+</div></section>
 
-<!-- REFORMAS -->
-<section class="sec" id="reformas">
-  <div class="cab">
-    <h2>Reformas que transformam</h2>
-    <p>Seu equipamento não precisa ser substituído para voltar a trabalhar como novo.</p>
-  </div>
-  <div class="pares">
-    <figure class="par">
-      <div class="moldura"><img src="img/reformas/r2-antes.webp" alt="Geladeira com ferrugem antes da reforma" width="864" height="1080"><span class="rot">Antes</span></div>
-      <div class="moldura"><img src="img/reformas/r2-depois.webp" alt="A mesma geladeira reformada" width="864" height="1080"><span class="rot rot-am">Depois</span></div>
-      <figcaption>Geladeira industrial: revestimento interno novo</figcaption>
-    </figure>
-    <figure class="par">
-      <div class="moldura"><img src="img/reformas/r1-antes.webp" alt="Balcão térmico antes da reforma" width="864" height="1080"><span class="rot">Antes</span></div>
-      <div class="moldura"><img src="img/reformas/r1-depois.webp" alt="Balcão térmico reformado com granito e passa-pratos" width="864" height="1080"><span class="rot rot-am">Depois</span></div>
-      <figcaption>Balcão térmico: tampo, passa-pratos e acabamento</figcaption>
-    </figure>
-  </div>
-  <ul class="blocos">
-    <li><b>Higienização completa</b><span>Limpeza por dentro e por fora</span></li>
-    <li><b>Revestimento interno</b><span>Chapa nova onde o inox cedeu</span></li>
-    <li><b>Revisão geral</b><span>Sistema de frio ou de aquecimento</span></li>
-    <li><b>Troca de peças</b><span>Componentes gastos ou danificados</span></li>
-  </ul>
-  <div class="centro"><a class="btn btn-azul" href="#orcamento" data-pre="Reforma">Orçar uma reforma</a></div>
-</section>
-
-<!-- COMO COMPRAR -->
-<section class="sec" id="como">
-  <div class="cab"><h2>Como comprar</h2></div>
-  <ol class="passos">
-    <li><b>Escolha</b><span>Na loja online ou peça um projeto sob medida</span></li>
-    <li><b>Pague</b><span>Pix ou cartão parcelado, direto no site</span></li>
-    <li><b>Receba</b><span>Entrega grátis em até 150 km de Americana</span></li>
-    <li><b>Instale</b><span>Nossa equipe monta as linhas no seu espaço</span></li>
-  </ol>
-</section>
-
-<!-- ORÇAMENTO -->
-<section class="sec" id="orcamento">
-  <div class="cab">
-    <h2>Orçamento sob medida</h2>
-    <p>Conte o que a sua cozinha precisa. A mensagem chega pronta no nosso WhatsApp.</p>
-  </div>
-  <form class="form" id="form" novalidate>
-    <label class="campo">Seu nome
-      <input name="nome" autocomplete="name" required>
-      <span class="erro" hidden>Escreva o seu nome.</span>
-    </label>
-    <label class="campo">Estabelecimento
-      <input name="empresa" autocomplete="organization" placeholder="Nome do restaurante ou empresa">
-    </label>
-    <fieldset class="campo">
-      <legend>Tipo de negócio</legend>
-      <div class="chips" data-nome="negocio">
-        <label><input type="radio" name="negocio" value="Restaurante"><span>Restaurante</span></label>
-        <label><input type="radio" name="negocio" value="Restaurante corporativo"><span>Corporativo</span></label>
-        <label><input type="radio" name="negocio" value="Padaria"><span>Padaria</span></label>
-        <label><input type="radio" name="negocio" value="Lanchonete"><span>Lanchonete</span></label>
-        <label><input type="radio" name="negocio" value="Açougue"><span>Açougue</span></label>
-        <label><input type="radio" name="negocio" value="Mercado"><span>Mercado</span></label>
-        <label><input type="radio" name="negocio" value="Hotel"><span>Hotel</span></label>
-        <label><input type="radio" name="negocio" value="Outro"><span>Outro</span></label>
-      </div>
-    </fieldset>
-    <fieldset class="campo">
-      <legend>O que você precisa</legend>
-      <div class="chips" data-nome="item">
-        <label><input type="checkbox" name="item" value="Linha de balcões"><span>Linha de balcões</span></label>
-        <label><input type="checkbox" name="item" value="Refrigeração"><span>Refrigeração</span></label>
-        <label><input type="checkbox" name="item" value="Mesas, pias e estantes"><span>Mesas, pias e estantes</span></label>
-        <label><input type="checkbox" name="item" value="Reforma"><span>Reforma</span></label>
-        <label><input type="checkbox" name="item" value="Semi-novo"><span>Semi-novo</span></label>
-        <label><input type="checkbox" name="item" value="Ainda não sei"><span>Ainda não sei</span></label>
-      </div>
-    </fieldset>
-    <div class="duas">
-      <label class="campo">Medidas ou espaço
-        <input name="medidas" placeholder="Ex.: 4 m de linha, parede de 3 m">
-      </label>
-      <label class="campo">Cidade
-        <input name="cidade" autocomplete="address-level2" placeholder="Ex.: Campinas">
-      </label>
-    </div>
-    <label class="campo">Prazo
-      <select name="prazo">
-        <option value="">Escolha</option>
-        <option>Urgente, até 15 dias</option>
-        <option>Em 30 dias</option>
-        <option>Em 60 dias ou mais</option>
-        <option>Só pesquisando por enquanto</option>
-      </select>
-    </label>
-    <label class="campo">Conte a sua ideia
-      <textarea name="ideia" rows="4" placeholder="Quantas cubas, tipo de tampo, cor do acabamento, se tem foto do espaço..."></textarea>
-    </label>
-    <button class="btn btn-azul btn-larga" type="submit">Enviar pelo WhatsApp</button>
-  </form>
-</section>
-
-<!-- SOBRE -->
-<section class="sec" id="sobre">
-  <div class="cab">
-    <h2>40 anos equipando cozinhas</h2>
-    <p>Fabricamos e vendemos equipamentos para restaurantes, lanchonetes, padarias, açougues, mercados e hotéis. Balcões refrigerados, geladeiras industriais, prateleiras gradeadas, mesas, estantes e coifas, novos e semi-novos com garantia.</p>
-  </div>
-  <div class="sobre-fotos">
-    <div class="moldura"><img src="img/loja-1.webp" alt="Geladeiras e mesas de inox na loja da Dom Bosco" width="640" height="800"></div>
-    <div class="moldura"><img src="img/loja-2.webp" alt="Showroom com balcão iluminado e linha de inox" width="640" height="800"></div>
-  </div>
-  <ul class="blocos">
-    <li><b>Fabricação própria</b><span>Do corte do inox à montagem</span></li>
-    <li><b>Pronta entrega</b><span>E também sob medida</span></li>
-    <li><b>Semi-novos</b><span>Revisados e com garantia</span></li>
-    <li><b>Entrega grátis</b><span>Até 150 km de Americana</span></li>
-  </ul>
-</section>
-
-<!-- CONTATO -->
-<section class="sec" id="contato">
-  <div class="cab">
-    <h2>Venha conhecer a loja</h2>
-    <p>Rua Eduardo Medon, 468, Americana-SP</p>
-  </div>
-  <div class="mapa moldura">
-    <iframe title="Mapa da loja Dom Bosco" src="https://www.google.com/maps?q=Rua+Eduardo+Medon,+468,+Americana+-+SP&amp;output=embed" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-  </div>
-  <div class="contatos">
-    <a class="btn btn-azul" href="https://wa.me/5519991844226" target="_blank" rel="noopener">WhatsApp (19) 99184-4226</a>
-    <a class="btn btn-linha-azul" href="https://www.instagram.com/domboscocozinhas/" target="_blank" rel="noopener">Instagram</a>
-    <a class="btn btn-linha-azul" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Eduardo+Medon,+468,+Americana+-+SP" target="_blank" rel="noopener">Como chegar</a>
-  </div>
-</section>
+<section class="sec" id="contato" style="padding-top:0"><div class="in"><div class="cab rev"><h2>Venha conhecer a loja</h2><p>Rua Eduardo Medon, 468, Americana-SP</p></div>
+  <div class="lojaf rev"><img src="img/loja-1.webp" alt="Loja da Dom Bosco em Americana"><img src="img/loja-2.webp" alt="Equipamentos prontos na loja"><img src="img/loja-3.webp" alt="Estoque da Dom Bosco"></div>
+  <div class="contato"><a class="btn zap" target="_blank" rel="noopener" data-wa="Oi! Vim pelo site da Dom Bosco.">WhatsApp (19) 99184-4226</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Dom+Bosco+Cozinhas+Industriais+Rua+Eduardo+Medon+468+Americana+SP">Como chegar</a><a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/domboscocozinhas/">Instagram</a></div>
+</div></section>
 </main>
 
-<footer class="rodape">
-  <img src="img/logo.svg" alt="Dom Bosco Cozinhas Industriais" width="220" height="100">
-  <p>Dom Bosco Cozinhas Industriais · Americana-SP</p>
-  <p class="lrgz">Site por <a href="https://lrgz.com.br">L R G Z</a></p>
-</footer>
+<footer class="rod"><img src="img/logo-claro.svg" alt="Dom Bosco Cozinhas Industriais" width="200" height="92">
+  <nav aria-label="Rodapé"><a href="#loja" data-cat="todas">Loja</a><a href="#sob-medida">Sob medida</a><a href="#entrega">Entrega</a><a href="#duvidas">Dúvidas</a><a href="#" hidden data-ultimo>Meu último pedido</a></nav>
+  <p>Site por <a href="https://lrgz.com.br">L R G Z</a></p></footer>
 
-<!-- produto -->
-<div class="modal" id="produto" hidden role="dialog" aria-modal="true" aria-labelledby="p-nome">
-  <div class="modal-fundo" data-fecha></div>
-  <div class="modal-caixa">
-    <button class="fechar" type="button" data-fecha aria-label="Fechar">×</button>
-    <div class="p-galeria">
-      <div class="moldura"><img id="p-img" src="" alt=""></div>
-      <div class="p-nav"><button type="button" id="p-ant" aria-label="Foto anterior">‹</button><span id="p-cont">1/1</span><button type="button" id="p-prox" aria-label="Próxima foto">›</button></div>
-    </div>
-    <div class="p-info">
-      <span class="p-selo" id="p-selo" hidden></span>
-      <h3 id="p-nome"></h3>
-      <div class="preco" id="p-preco"></div>
-      <label class="campo" id="p-med-campo" hidden>Medida
-        <select id="p-med"></select>
-      </label>
-      <ul class="p-specs" id="p-specs"></ul>
-      <div class="p-compra">
-        <div class="qtd"><button type="button" id="p-menos" aria-label="Menos">−</button><input id="p-q" value="1" inputmode="numeric" aria-label="Quantidade"><button type="button" id="p-mais" aria-label="Mais">+</button></div>
-        <button class="btn btn-azul" type="button" id="p-add">Adicionar à sacola</button>
-      </div>
-      <a class="p-duvida" id="p-duvida" href="#" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
-      <p class="p-entrega">Entrega grátis em até 150 km de Americana. Para o resto do Brasil, o frete aparece ao digitar o CEP no checkout.</p>
-    </div>
-  </div>
-</div>
+<div class="modal" hidden data-modal role="dialog" aria-modal="true" aria-labelledby="m-nome"><div class="fundo" data-fecha-m></div>
+  <div class="m-caixa"><button class="fechar" type="button" data-fecha-m>Fechar</button>
+    <div class="m-fotos"><img data-m-foto alt="" width="900" height="900"><div class="m-mini" data-m-mini></div></div>
+    <div class="m-info"><p class="f-cat" data-m-cat></p><h2 id="m-nome" data-m-nome></h2><p class="preco" data-m-preco></p><small data-m-parc></small><p class="pix" data-m-pix></p>
+      <div class="opcoes" role="radiogroup" aria-label="Medida" data-m-op></div><ul data-m-lista></ul><p class="m-est" data-m-est></p>
+      <div class="qtd" data-m-qtd><button type="button" data-q="-1" aria-label="Menos">−</button><output data-m-q>1</output><button type="button" data-q="1" aria-label="Mais">+</button></div>
+      <div class="m-ctas"><button class="btn forte" type="button" data-m-ja>Comprar agora</button><button class="btn" type="button" data-m-add>Colocar na sacola</button><a class="btn zap" target="_blank" rel="noopener" data-m-wa>Tirar dúvida no WhatsApp</a></div></div>
+  </div></div>
 
-<!-- lightbox obras -->
-<div class="modal lb" id="lb" hidden role="dialog" aria-modal="true">
-  <div class="modal-fundo" data-fecha></div>
-  <figure class="lb-caixa">
-    <button class="fechar" type="button" data-fecha aria-label="Fechar">×</button>
-    <div class="moldura"><img id="lb-img" src="" alt=""></div>
-    <figcaption><span id="lb-leg"></span><button class="btn btn-am" type="button" id="lb-quero">Quero uma assim</button></figcaption>
-    <button class="lb-seta ant" type="button" id="lb-ant" aria-label="Anterior">‹</button>
-    <button class="lb-seta prox" type="button" id="lb-prox" aria-label="Próxima">›</button>
-  </figure>
-</div>
+<aside class="sacola" hidden data-sacola role="dialog" aria-modal="true" aria-label="Sacola"><div class="fundo" data-fecha-s></div>
+  <div class="s-caixa"><div class="s-cab"><h2 data-s-tit>Sacola</h2><button class="fechar" type="button" data-fecha-s>Fechar</button></div>
+    <div class="s-in" data-p1><div data-s-itens></div><div class="vazia" data-s-vazia><p>A sua sacola está vazia.</p><button class="btn" type="button" data-fecha-s data-cat="todas">Ver os produtos</button></div>
+      <div data-s-pe><dl class="contas" data-contas></dl><p style="margin-top:18px"><button class="btn forte" type="button" data-continuar>Finalizar compra</button></p></div></div>
+    <form class="s-in" hidden novalidate data-form>
+      <button class="volta" type="button" data-voltar>Voltar para a sacola</button>
+      <p class="teste" hidden data-teste></p>
+      <fieldset class="bloco"><legend>Seus dados</legend>
+        <label class="campo"><span>Nome completo ou empresa</span><input name="nome" autocomplete="name"></label>
+        <label class="campo"><span>CPF ou CNPJ (vai na nota)</span><input name="documento" inputmode="numeric" maxlength="18"></label>
+        <label class="campo"><span>WhatsApp</span><input name="whatsapp" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000"></label>
+        <label class="campo"><span>E-mail</span><input name="email" type="email" inputmode="email" autocomplete="email"></label></fieldset>
+      <fieldset class="bloco"><legend>Entrega</legend>
+        <div class="escolha" data-tipo><label><input type="radio" name="tipo" value="entrega" checked><span>Receber</span></label><label><input type="radio" name="tipo" value="retirada"><span>Retirar na loja</span></label></div>
+        <p class="r-cep" hidden data-ret></p>
+        <div data-end><label class="campo"><span>CEP</span><input name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"></label>
+          <div class="r-cep" hidden aria-live="polite" style="margin:0 0 14px" data-ck-cep></div>
+          <label class="campo"><span>Rua</span><input name="rua" autocomplete="address-line1"></label>
+          <div class="duas"><label class="campo"><span>Número</span><input name="numero"></label><label class="campo"><span>Complemento</span><input name="complemento" placeholder="Opcional"></label></div>
+          <div class="duas"><label class="campo"><span>Bairro</span><input name="bairro"></label><label class="campo"><span>Cidade</span><input name="cidade" autocomplete="address-level2"></label></div></div></fieldset>
+      <fieldset class="bloco"><legend>Pagamento</legend><div class="escolha" style="margin:0"><label><input type="radio" name="pag" value="pix" checked><span>Pix<small data-l-pix></small></span></label><label><input type="radio" name="pag" value="cartao"><span>Cartão<small data-l-cartao></small></span></label></div></fieldset>
+      <label class="campo"><span>Observação (opcional)</span><textarea name="obs" maxlength="300"></textarea></label>
+      <dl class="contas" data-contas></dl>
+      <p style="margin-top:18px"><button class="btn forte" type="submit" data-pagar>Ir para o pagamento</button></p>
+      <p class="nota">Pagamento pelo Mercado Pago. Os produtos ficam reservados enquanto você paga.</p>
+    </form></div></aside>
 
-<!-- sacola -->
-<aside class="sacola" id="sacola" hidden aria-label="Sacola">
-  <div class="modal-fundo" data-fecha></div>
-  <div class="sacola-caixa">
-    <div class="sacola-topo"><h3>Sua sacola</h3><button class="fechar" type="button" data-fecha aria-label="Fechar">×</button></div>
-    <div class="sacola-itens" id="sacola-itens"></div>
-    <div class="sacola-pe">
-      <div class="linha-total"><span>Subtotal</span><b id="sacola-sub">R$ 0</b></div>
-      <p class="pix-nota" id="sacola-pix"></p>
-      <a class="btn btn-am btn-larga" href="checkout.html" id="sacola-fim">Finalizar compra</a>
-      <button class="continuar" type="button" data-fecha>Continuar comprando</button>
-    </div>
-  </div>
-</aside>
-<div class="aviso" id="aviso" hidden></div>
-
-<script src="js/produtos.js"></script>
-<script src="js/obras.js"></script>
-<script src="js/main.js"></script>
+<div class="toast" hidden role="status" data-toast></div>
+<script src="js/base.js?v=1"></script>
+<script src="js/loja.js?v=1"></script>
 </body>
 </html>

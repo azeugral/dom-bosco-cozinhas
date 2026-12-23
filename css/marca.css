@@ -1,0 +1,22 @@
+/* IDENTIDADE DA DOM BOSCO, tudo num lugar só.
+   Quando a marca nova chegar: trocar as cores e fontes aqui e os arquivos img/logo.svg (fundo claro),
+   img/logo-claro.svg (fundo escuro), favicon-32.png, icon-192.png, apple-touch-icon.png e og.jpg. */
+:root{
+  --escuro:#0d1440;        /* fundo das faixas e do topo */
+  --escuro2:#141d57;
+  --marca:#111a52;         /* botões e títulos no claro */
+  --sobre-marca:#fff;
+  --forte:#ffdf00;         /* destaque: letreiro, selos, botão principal */
+  --sobre-forte:#0d1440;
+  --papel:#eef1f5;         /* fundo do site */
+  --cartao:#fff;
+  --texto:#161b33;
+  --apagado:#5a6178;
+  --fio:#d3d9e3;
+  --fio-escuro:rgba(255,255,255,.16);
+  --ok:#157347;
+  --atencao:#8a5a00;
+  --erro:#b3261e;
+  --titulo:'Barlow Condensed',Impact,sans-serif;
+  --corpo:'Barlow',system-ui,sans-serif;
+}
