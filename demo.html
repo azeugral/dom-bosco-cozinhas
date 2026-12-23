@@ -127,16 +127,16 @@ async function verLoja(){
   S.loja = (await Loja.get(doPedido('demo'))).pedido;
   const p = (await buscarProdutos()).find(x => x.v === S.prod.v); S.depois = p ? p.estoque : null;
 }
-/* a imagem fica pronta alguns segundos depois da etiqueta: pergunta até 10 vezes, sem travar a tela */
+/* a imagem fica pronta alguns segundos depois da etiqueta: pergunta por até uns 40 s, sem travar a tela */
 async function buscarImagem(s){
-  for (let i = 0; i < 10 && s === S && !s.img; i++) {
+  for (let i = 0; i < 24 && s === S && !s.img; i++) {
     if (i) await espera(1500);
     s.img = await Loja.get(`/pedidos/${s.ped.codigo}/demo?imagem=1`).then(r => r.etiqueta_img, () => '');
   }
   s.semImg = !s.img;
   const q = $('#etq'); if (q && s === S) q.outerHTML = etiqueta();
 }
-const etiqueta = () => S.img ? `<img class="pdf" id="etq" alt="Etiqueta de teste, pronta para imprimir" width="770" height="1084" src="${esc(S.img)}">` : S.semImg ? '<p id="etq"><b>A etiqueta está pronta.</b> Abra o PDF no botão abaixo.</p>' : '<p id="etq">Carregando a imagem da etiqueta...</p>';
+const etiqueta = () => S.img ? `<img class="pdf" id="etq" alt="Etiqueta de teste, pronta para imprimir" width="770" height="1084" src="${esc(S.img)}">` : S.semImg ? '<p id="etq">A imagem demorou. Abra a etiqueta em PDF no botão abaixo.</p>' : '<p id="etq">Carregando a imagem da etiqueta...</p>';
 async function cotar(){
   S.frete = S.op = S.end = null;
   const cep = S.cep.replace(/\D/g, ''); if (cep.length !== 8) throw new Error('Digite um CEP com 8 números.');
@@ -214,7 +214,7 @@ $('#auto').addEventListener('click', async () => {
   if (ocupado) return;
   auto = true; if (S.n > 7 || !S.prods) await inicio(); desenha();
   while (auto && S.n < 8) {
-    if (S.n === 6 && S.busca) await S.busca;
+    if (S.n === 6 && S.busca) await Promise.race([S.busca, espera(15000)]);
     await espera(S.n === 6 && S.etq ? 3500 : 1800); if (!auto) break;
     if (S.n === 1 && !S.op) { const ok = await fazer(cotar); desenha(); if (!ok || !S.op || S.op.cotacao) break; await espera(1800); if (!auto) break; }
     if (!await avancar()) break;
