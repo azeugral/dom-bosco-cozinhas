@@ -9,32 +9,22 @@ const trava = s => { document.body.style.overflow = s ? 'hidden' : ''; };
 const linksWa = () => $$('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); });
 linksWa();
 
-/* movimento: letreiro contínuo, entrada das seções, marca no menu */
-const lt = $('[data-letreiro]');
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vi'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
-$$('.rev').forEach(x => io.observe(x));
-new IntersectionObserver(([e]) => $('[data-nav]').classList.toggle('com-marca', !e.isIntersecting), {rootMargin: '-60px 0px 0px'}).observe($('.h-logo'));
-const vd = $('.medida video'); new IntersectionObserver(([e]) => { e.isIntersecting ? vd.play().catch(() => {}) : vd.pause(); }).observe(vd);
-const mp = $('[data-menu-p]'), mb = $('[data-menu]');
-const menu = a => { mp.hidden = !a; mb.setAttribute('aria-expanded', a); mb.textContent = a ? 'Fechar' : 'Menu'; };
-mb.onclick = () => menu(mp.hidden); mp.onclick = e => { if (e.target.closest('a')) menu(false); };
 const ult = le('db-ultimo', ''); if (ult) $$('[data-ultimo]').forEach(a => { a.href = 'pedido.html?pedido=' + encodeURIComponent(ult) + extra; a.hidden = false; });
 
 let NS;
 try { NS = await chama('/catalogo'); } catch (e) {
-  lt.innerHTML += lt.innerHTML;
   $('[data-carregando]').innerHTML = `Não conseguimos carregar os produtos agora. <a href="${esc(wa('Oi! O site não carregou e quero ver os produtos.'))}">Chame a gente no WhatsApp</a>.`;
-  $('.bandeja').hidden = $('.ficha').hidden = true; return;
+  return;
 }
 $('[data-carregando]').remove();
 const CK = NS.checkout, PARC = NS.store.installments || 1, PIX = CK.pix_desconto || 0;
 if (NS.whats) { DB.whats = NS.whats; linksWa(); }
 if (CK.raio_km) {
-  $('[data-raio-letreiro]').textContent = `Entrega grátis até ${CK.raio_km} km`;
-  $('[data-raio-txt]').textContent = `A entrega é grátis em até ${CK.raio_km} km de ${CK.raio_cidade || 'Americana'}.`;
-  $('[data-raio-faq]').textContent = `É grátis em até ${CK.raio_km} km de ${CK.raio_cidade || 'Americana'}. Mais longe, o valor é combinado com você pelo WhatsApp.`;
+  const onde = `até ${CK.raio_km} km de ${CK.raio_cidade || 'Americana'}`;
+  $('[data-raio-txt]').textContent = `Entrega grátis em ${onde}.`;
+  $('[data-raio-curto]').textContent = onde[0].toUpperCase() + onde.slice(1);
+  $('[data-raio-passo]').textContent = `Grátis em ${onde}. Mais longe, o frete é combinado`;
 }
-lt.innerHTML += lt.innerHTML;
 
 const L = NS.products.map(p => ({id: p.handle.pt, nome: p.name.pt, desc: p.description.pt || '', cat: p.categories[0] || '', fotos: p.images.map(i => i.src), tag: (p.tags || '').split(',')[0].trim(),
   v: p.variants.map(v => ({id: v.id, nome: v.values[0].pt === 'Única' ? '' : v.values[0].pt, preco: Math.round(+v.price * 100), est: v.stock, sku: v.sku}))}));
@@ -177,19 +167,11 @@ md.onclick = e => { const t = e.target; let b;
   if (t.closest('[data-m-ja]') && (S.some(i => i.v === mV.id) || por(mV.id, mQ))) { fechaM(); abreS(); } };
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!md.hidden) fechaM(); else if (!sac.hidden) fechaS(); });
 
-/* ---- topo ---- */
-let D = NS.featured.map(h => P[h]).filter(p => p && est(p)); D = D.concat(L.filter(p => est(p) && !D.includes(p))).slice(0, 9); if (D.length < 9) D = D.slice(0, Math.floor(D.length / 3) * 3 || D.length);
-const bd = $('[data-bandeja]'), fi = $('[data-ficha]'); let hi = 0, hT;
-bd.innerHTML = D.map((p, i) => `<button class="slot" type="button" data-i="${i}" aria-label="${esc(p.nome)}"><img src="${esc(p.fotos[0])}" alt=""></button>`).join('');
-function mostra(i) { hi = i; const p = D[i]; $$('.slot', bd).forEach((s, k) => s.classList.toggle('on', k === i)); fi.classList.add('troca');
-  setTimeout(() => { $('[data-f-cat]').textContent = nomeCat(p.cat); $('[data-f-nome]').textContent = p.nome; $('[data-f-preco]').textContent = (p.v.some(v => v.preco !== menor(p)) ? 'A partir de ' : '') + brl(menor(p)); $('[data-f-parc]').textContent = parc(menor(p)) + ' no cartão'; $('[data-f-est]').textContent = est(p) === 1 ? 'Última unidade' : 'Pronta entrega'; fi.classList.remove('troca'); }, 240); }
-const gira = () => { clearInterval(hT); hT = setInterval(() => { if (!document.hidden && md.hidden && sac.hidden) mostra((hi + 1) % D.length); }, 3800); };
-if (D.length) { mostra(0); gira(); } else bd.hidden = fi.hidden = true;
-bd.onclick = e => { const s = e.target.closest('.slot'); if (!s) return; +s.dataset.i === hi ? abre(D[hi].id) : mostra(+s.dataset.i); gira(); };
-$('[data-f-ver]').onclick = () => abre(D[hi].id);
+/* ---- ligações com o resto da página: preço da seção de refrigeração e "ver produto" ---- */
+$$('[data-preco]').forEach(e => { const p = P[e.dataset.preco]; if (p) e.textContent = brl(menor(p)); });
+$$('[data-abre]').forEach(b => { b.onclick = () => abre(b.dataset.abre); });
 
-/* ---- categorias e vitrine ---- */
-$('[data-cats-tiles]').innerHTML = CATS.slice(0, 4).map(([id, n]) => { const l = L.filter(p => p.cat === id), p = l.find(x => est(x)) || l[0]; return `<a class="cat" href="#loja" data-cat="${esc(id)}"><img src="${esc(p.fotos[0])}" alt=""><div><b>${esc(n)}</b><small>${l.length} ${l.length > 1 ? 'produtos' : 'produto'}</small></div></a>`; }).join('');
+/* ---- vitrine ---- */
 let cat = 'todas', ord = 'dest', tudo = false; const esc_v = {};
 $('[data-filtros]').innerHTML = [['todas', 'Todos'], ...CATS].map(([id, n]) => `<button type="button" role="tab" data-c="${esc(id)}">${esc(n)}</button>`).join('');
 function vitrine() {
@@ -207,7 +189,7 @@ $('[data-vitrine]').onclick = e => { const c = e.target.closest('.card'); if (!c
   if (b) { esc_v[p.id] = V[b.dataset.vid].v; return vitrine(); }
   const v = esc_v[p.id] || deV(p); if (e.target.closest('[data-ver]')) return abre(p.id, v.id);
   if (e.target.closest('[data-por]') && por(v.id)) toast(`${p.nome} na sacola.`, 'Ver sacola', abreS); };
-document.addEventListener('click', e => { const a = e.target.closest('[data-cat]'); if (!a) return; cat = CATS.some(c => c[0] === a.dataset.cat) ? a.dataset.cat : 'todas'; tudo = false; vitrine(); if (a.tagName === 'BUTTON') $('#loja').scrollIntoView(); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-cat]'); if (!a) return; cat = CATS.some(c => c[0] === a.dataset.cat) ? a.dataset.cat : 'todas'; tudo = false; vitrine(); if (a.tagName === 'BUTTON') $('.barra').scrollIntoView(); });
 vitrine(); desenhaS(); if (form.cep.value) cepCk();
 if (location.hash === '#sacola') abreS();
 })();

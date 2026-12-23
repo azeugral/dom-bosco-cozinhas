@@ -4,6 +4,7 @@
 :root{
   --escuro:#0d1440;        /* fundo das faixas e do topo */
   --escuro2:#141d57;
+  --brilho:#22307e;        /* luz no fundo das faixas escuras */
   --marca:#111a52;         /* botões e títulos no claro */
   --sobre-marca:#fff;
   --forte:#ffdf00;         /* destaque: letreiro, selos, botão principal */
@@ -17,6 +18,8 @@
   --ok:#157347;
   --atencao:#8a5a00;
   --erro:#b3261e;
+  --luz-a:17,26,82;        /* luzes do fundo, em rgb: marca e destaque */
+  --luz-b:255,223,0;
   --titulo:'Barlow Condensed',Impact,sans-serif;
   --corpo:'Barlow',system-ui,sans-serif;
 }
